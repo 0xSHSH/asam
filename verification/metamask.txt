@@ -1,0 +1,2 @@
+MetaMask 13.61.0.0 injected into local ASAM
+Connect pending with uninitialized wallet. No account created or signature requested.

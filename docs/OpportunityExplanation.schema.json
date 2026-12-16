@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpportunityExplanation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reasons",
+    "risks",
+    "costs"
+  ],
+  "properties": {
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "costs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

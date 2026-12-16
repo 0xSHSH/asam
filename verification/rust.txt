@@ -1,0 +1,145 @@
+    Checking asam-backend v0.2.0 (/workspace/work/asam-main/backend)
+    Finished `dev` profile [unoptimized] target(s) in 10.42s
+   Compiling asam-backend v0.2.0 (/workspace/work/asam-main/backend)
+    Finished `test` profile [unoptimized] target(s) in 23.43s
+     Running unittests src/lib.rs (target/debug/deps/asam_backend-b808d0b8ef456523)
+
+running 73 tests
+test auth::tests::rejects_malformed ... ok
+test auth::tests::parse_and_recover_roundtrip ... ok
+test config::tests::debug_does_not_leak_rpc_url ... ok
+test config::tests::mainnet_rpc_needs_opt_in ... ok
+test auth::tests::tampered_message_recovers_other_address ... ok
+test config::tests::production_requires_https ... ok
+test config::tests::requires_an_rpc ... ok
+test config::tests::requires_database_url ... ok
+test crosschain::tests::no_route_is_a_clean_client_error ... ok
+test crosschain::tests::quote_maps_fields_and_builds_exact_approval ... ok
+test crosschain::tests::slippage_fraction_is_exact ... ok
+test crosschain::tests::rejects_wrong_chain_or_garbage_from_provider ... ok
+test defi::exposure::tests::chain_exposure_before_deploy_excludes_the_funds_being_moved ... ok
+test defi::exposure::tests::current_exposure_counts_existing_positions ... ok
+test defi::exposure::tests::deployment_is_limited_to_idle_balance_of_that_asset_on_that_chain ... ok
+test defi::exposure::tests::empty_book_has_zero_shares_not_a_division_error ... ok
+test defi::exposure::tests::partial_deployment_leaves_the_remainder_in_the_wallet ... ok
+test crosschain::tests::status_only_done_means_done ... ok
+test defi::exposure::tests::post_action_exposure_adds_to_the_existing_protocol_share ... ok
+test defi::exposure::tests::protocol_map_is_case_insensitive_and_excludes_wallet ... ok
+test defi::exposure::tests::stablecoin_and_unclassified_are_reported_separately ... ok
+test defi::llama::tests::garbage_is_an_upstream_error ... ok
+test defi::llama::tests::json_numbers_become_exact_decimals_not_binary_approximations ... ok
+test defi::llama::tests::normalizes_and_drops_invalid ... ok
+test defi::llama::tests::prices_flag_age_and_skip_unknown ... ok
+test defi::recommend::tests::empty_input_is_empty_output ... ok
+test defi::recommend::tests::ranks_by_score_not_apy_and_excludes_blocked ... ok
+test defi::recommend::tests::yield_projection_is_decimal_exact ... ok
+test defi::risk::tests::allowlists_enforced ... ok
+test defi::risk::tests::amount_limits_block ... ok
+test defi::risk::tests::concentration_blocks ... ok
+test defi::risk::tests::emergency_pause_blocks ... ok
+test defi::risk::tests::existing_exposure_to_the_same_protocol_counts_toward_the_limit ... ok
+test defi::risk::tests::gas_and_slippage_limits ... ok
+test defi::risk::tests::missing_prices_block_instead_of_guessing ... ok
+test defi::risk::tests::oversized_position_vs_pool_blocks ... ok
+test defi::risk::tests::risky_pool_exceeds_conservative_tolerance ... ok
+test defi::risk::tests::safe_pool_passes ... ok
+test defi::risk::tests::stale_prices_block ... ok
+test defi::scoring::tests::high_apy_risky_pool_loses_to_boring_safe_pool ... ok
+test defi::scoring::tests::rewards_are_haircut ... ok
+test explanations::rejects_unverified_claims ... ok
+test networks::tests::chain_ids_unique ... ok
+test networks::tests::lookups ... ok
+test protocols::aave::health_floor ... ok
+test protocols::aave::tests::absurd_values_are_rejected_not_wrapped ... ok
+test protocols::aave::tests::account_data_conversion_is_exact ... ok
+test protocols::aave::tests::invalid_requests_are_refused ... ok
+test protocols::aave::tests::no_debt_means_no_health_factor_not_a_huge_number ... ok
+test protocols::aave::tests::repay_uses_variable_rate_and_exact_approval ... ok
+test protocols::aave::tests::selectors_match_the_canonical_signatures ... ok
+test protocols::aave::tests::supply_with_low_allowance_prepends_an_exact_amount_approval_for_the_pool ... ok
+test protocols::aave::tests::supply_with_sufficient_allowance_is_one_step_to_the_pool ... ok
+test protocols::aave::tests::withdraw_all_uses_max_in_calldata_but_is_not_an_approval ... ok
+test protocols::aave::tests::withdraw_needs_no_approval_and_sends_funds_to_the_user ... ok
+test strategy::tests::rejects_bad_values ... ok
+test strategy::tests::valid_passes ... ok
+test transactions::tests::detects_unlimited_approval ... ok
+test transactions::tests::failed_simulation_blocks ... ok
+test transactions::tests::mainnet_needs_a_price_and_respects_limit ... ok
+test transactions::tests::pause_blocks ... ok
+test transactions::tests::testnet_skips_usd_limits_but_says_so ... ok
+test tx_integrity::tests::every_exact_field_is_enforced ... ok
+test tx_integrity::tests::exact_match_is_accepted ... ok
+test tx_integrity::tests::extreme_gas_values_do_not_overflow ... ok
+test tx_integrity::tests::fee_ceiling_is_twice_the_estimate ... ok
+test tx_integrity::tests::gas_limit_bounds ... ok
+test tx_integrity::tests::intent_hash_is_deterministic_and_covers_every_field ... ok
+test tx_integrity::tests::nonce_window_boundaries ... ok
+test units::tests::converts_exactly ... ok
+test units::tests::huge_or_odd_values_are_none_not_wrong ... ok
+test units::tests::parse_rejects_garbage ... ok
+test defi::llama::tests::fetches_caches_and_retries ... ok
+
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running unittests src/main.rs (target/debug/deps/asam-ee0ac06e64146cca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/integration.rs (target/debug/deps/integration-54133be4a91f87e2)
+
+running 13 tests
+test bridge_done_requires_destination_receipt_and_refreshes_once ... ok
+test blocking_rules_stop_unsafe_transactions ... ok
+test defi_and_agents::analysis_recommendations_and_agents ... ok
+test defi_and_agents::upstream_outage_is_reported_not_papered_over ... ok
+test event_isolation_revocation_and_plan_scope ... ok
+test expired_credentials_and_private_activity ... ok
+test full_transaction_journey_on_a_real_chain ... ok
+test returns_exclude_principal_and_require_coverage ... ok
+test defi_and_agents::no_price_data_means_no_recommendations_not_made_up_ones ... ok
+test siwe_login_session_replay_and_csrf ... ok
+test strategy_settings_roundtrip_and_validation ... ok
+test transaction_integrity_binding_rejects_substitution_and_unsafe_envelopes ... ok
+test wallet_reported_hash_flow_and_revert_detection ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.34s
+
+   Doc-tests asam_backend
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling futures-util v0.3.34
+   Compiling hyper v1.11.1
+   Compiling tokio-util v0.7.19
+   Compiling regex-syntax v0.8.11
+   Compiling tokio-stream v0.1.19
+   Compiling regex-automata v0.4.18
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.21
+   Compiling futures-executor v0.3.34
+   Compiling futures v0.3.34
+   Compiling sqlx-core v0.8.6
+   Compiling governor v0.8.1
+   Compiling tower-http v0.6.11
+   Compiling alloy-transport v1.8.3
+   Compiling reqwest v0.13.5
+   Compiling axum v0.8.9
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.12.28
+   Compiling sqlx-postgres v0.8.6
+   Compiling alloy-transport-http v1.8.3
+   Compiling alloy-rpc-client v1.8.3
+   Compiling alloy-provider v1.8.3
+   Compiling axum-extra v0.10.3
+   Compiling tower_governor v0.7.0
+   Compiling sqlx v0.8.6
+   Compiling alloy-contract v1.8.3
+   Compiling alloy v1.8.3
+   Compiling asam-backend v0.2.0 (/workspace/work/asam-main/backend)
+    Finished `dev` profile [unoptimized] target(s) in 51.23s

@@ -1,0 +1,46 @@
+error[E0034]: multiple applicable items in scope
+   --> backend/src/chain.rs:277:32
+    |
+277 |             max_fee_per_gas: t.max_fee_per_gas(),
+    |                                ^^^^^^^^^^^^^^^ multiple `max_fee_per_gas` found
+    |
+--
+error[E0277]: `protocols::aave::Reserve` doesn't implement `std::fmt::Debug`
+   --> backend/src/protocols/aave.rs:249:5
+    |
+243 | #[derive(Debug, Serialize, utoipa::ToSchema)]
+    |          ----- in this derive macro expansion
+...
+--
+error[E0277]: `protocols::aave::Reward` doesn't implement `std::fmt::Debug`
+   --> backend/src/protocols/aave.rs:249:32
+    |
+243 | #[derive(Debug, Serialize, utoipa::ToSchema)]
+    |          ----- in this derive macro expansion
+...
+error: this function has too many arguments (11/7)
+  --> backend/src/execution.rs:14:1
+   |
+14 | / sol! {
+15 | |  #[sol(rpc)]
+16 | |  interface ISafe {
+--
+error: this function has too many arguments (11/7)
+  --> backend/src/execution.rs:14:1
+   |
+14 | / sol! {
+15 | |  #[sol(rpc)]
+16 | |  interface ISafe {
+--
+error: could not compile `asam-backend` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `asam-backend` (lib test) due to 2 previous errors
+thread 'defi_and_agents::analysis_recommendations_and_agents' (10461) panicked at backend/tests/integration.rs:351:9:
+assertion failed: !recs.is_empty()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    defi_and_agents::analysis_recommendations_and_agents
+     Running `target/debug/examples/safe_anvil`
+Error: no matching Safe execution event

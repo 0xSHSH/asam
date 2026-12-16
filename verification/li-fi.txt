@@ -1,0 +1,7 @@
+LI.FI API quote only, no execution. Selected response fields
+fromChainId 1
+toChainId 8453
+fromAmount 10000000000000000
+tool gasZipBridge toAmountMin 9924991311448741
+transactionRequest.to matches mainnet.json LiFiDiamond 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE
+eth_getCode bytes 5176

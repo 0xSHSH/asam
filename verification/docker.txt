@@ -1,0 +1,12 @@
++ docker compose -p asamverify --profile full config -q
++ docker compose -p asamverify up --wait -d anvil
+ Container asamverify-anvil-1  Started
+ Container asamverify-anvil-1  Healthy
++ curl -fsS --retry 5 --retry-connrefused -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}' http://127.0.0.1:8545
+{"jsonrpc":"2.0","id":1,"result":"0x7a69"}+ docker compose -p asamverify down --rmi all -v
++ docker compose -p asamverify up --wait -d postgres
+ Container asamverify-postgres-1  Started
+ Container asamverify-postgres-1  Healthy
++ docker compose -p asamverify exec -T postgres psql -U asam -Atc 'select version()'
+PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
++ docker compose -p asamverify down --rmi all -v

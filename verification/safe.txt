@@ -1,0 +1,3 @@
+    Finished `dev` profile [unoptimized] target(s) in 0.81s
+     Running `target/debug/examples/safe_anvil`
+Safe 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512: 2/2 execution confirmed 0xc21a066f898a281b5cd2ff5cc29bda64b2b64b1956c9ae76adf1a744795ff8dd, duplicate and replay rejected

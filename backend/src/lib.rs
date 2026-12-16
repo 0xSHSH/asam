@@ -1,0 +1,22 @@
+pub mod activity;
+pub mod agents;
+pub mod api;
+pub mod auth;
+pub mod chain;
+pub mod config;
+pub mod crosschain;
+pub mod defi;
+pub mod error;
+pub mod networks;
+pub mod portfolio;
+pub mod protocols;
+pub mod safe_api;
+pub mod state;
+pub mod strategy;
+pub mod transactions;
+pub mod tx_integrity;
+pub mod units;
+
+pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
+pub mod execution;
+pub mod explanations;

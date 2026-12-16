@@ -1,0 +1,4 @@
+ready 200 {"chains":{"1":"ok"},"database":true,"ready":true}
+positions/uniswap/1 200 {"count":"0","positions":[]}
+positions/compound/1 200 {"base":"0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48","borrowed":"0","collateral":[],"supplied":"0"}
+protocols/aave/position?chain_id=1 200 {"protocol":"aave-v3","chain_id":1,"pool":"0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2","summary":{"total_collateral_usd":"0","total_debt_usd":"0","available_borrows_usd":"0","liquidation_threshold_pct":"0","ltv_pct":"0","health_factor":null},"reserves":[],"rewards":[]}

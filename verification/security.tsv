@@ -1,0 +1,664 @@
+file	line	terms	review area
+.env.example	25	signature	deployment and CI defaults
+.env.example	8	cookie	deployment and CI defaults
+.github/workflows/ci.yml	12	password	deployment and CI defaults
+.github/workflows/ci.yml	50	password	deployment and CI defaults
+backend/examples/safe_anvil.rs	16	token	test assertions and disposable signers
+backend/examples/safe_anvil.rs	19	unwrap	test assertions and disposable signers
+backend/examples/safe_anvil.rs	28	unwrap	test assertions and disposable signers
+backend/examples/safe_anvil.rs	30	unwrap	test assertions and disposable signers
+backend/examples/safe_anvil.rs	33	unwrap	test assertions and disposable signers
+backend/examples/safe_anvil.rs	44	token	test assertions and disposable signers
+backend/migrations/0001_init.sql	10	nonce	session or signed intent
+backend/migrations/0001_init.sql	11	nonce	session or signed intent
+backend/migrations/0001_init.sql	15	nonce	session or signed intent
+backend/migrations/0001_init.sql	17	token	asset or token handling
+backend/migrations/0001_init.sql	21	token	asset or token handling
+backend/migrations/0001_init.sql	46	token	asset or token handling
+backend/migrations/0001_init.sql	9	nonce	session or signed intent
+backend/migrations/0002_tx_integrity.sql	5	nonce	session or signed intent
+backend/migrations/0003_activity.sql	38	token	asset or token handling
+backend/migrations/0003_activity.sql	39	token	asset or token handling
+backend/src/activity.rs	13	cookie	session or signed intent
+backend/src/activity.rs	2	cookie	session or signed intent
+backend/src/activity.rs	33	cookie	session or signed intent
+backend/src/activity.rs	34	cookie,token	session or signed intent
+backend/src/activity.rs	37	token	session or signed intent
+backend/src/activity.rs	44	token	session or signed intent
+backend/src/activity.rs	46	token	session or signed intent
+backend/src/activity.rs	53	token	session or signed intent
+backend/src/activity.rs	69	token	session or signed intent
+backend/src/activity.rs	70	token	session or signed intent
+backend/src/agents.rs	104	unwrap	fallback behavior
+backend/src/agents.rs	190	unwrap	fallback behavior
+backend/src/agents.rs	286	signature	session or signed intent
+backend/src/agents.rs	343	signature	session or signed intent
+backend/src/agents.rs	3	signature	session or signed intent
+backend/src/agents.rs	442	unwrap	fallback behavior
+backend/src/agents.rs	463	signature	session or signed intent
+backend/src/agents.rs	46	signature	session or signed intent
+backend/src/agents.rs	472	unwrap	fallback behavior
+backend/src/api.rs	124	unwrap	fallback behavior
+backend/src/api.rs	237	cookie	session or signed intent
+backend/src/api.rs	250	nonce	session or signed intent
+backend/src/api.rs	259	token	asset or token handling
+backend/src/api.rs	260	token	asset or token handling
+backend/src/api.rs	304	expect	initialization or invariant
+backend/src/api.rs	321	unwrap	fallback behavior
+backend/src/api.rs	333	expect	initialization or invariant
+backend/src/auth.rs	100	nonce	session or signed intent
+backend/src/auth.rs	105	signature	session or signed intent
+backend/src/auth.rs	106	signature	session or signed intent
+backend/src/auth.rs	107	signature	session or signed intent
+backend/src/auth.rs	111	nonce	session or signed intent
+backend/src/auth.rs	112	nonce	session or signed intent
+backend/src/auth.rs	121	signature	session or signed intent
+backend/src/auth.rs	137	nonce	session or signed intent
+backend/src/auth.rs	138	nonce	session or signed intent
+backend/src/auth.rs	139	nonce	session or signed intent
+backend/src/auth.rs	140	nonce	session or signed intent
+backend/src/auth.rs	141	nonce	session or signed intent
+backend/src/auth.rs	142	nonce	session or signed intent
+backend/src/auth.rs	143	nonce	session or signed intent
+backend/src/auth.rs	144	nonce	session or signed intent
+backend/src/auth.rs	14	signature	session or signed intent
+backend/src/auth.rs	154	cookie	session or signed intent
+backend/src/auth.rs	157	cookie	session or signed intent
+backend/src/auth.rs	178	signature	session or signed intent
+backend/src/auth.rs	183	nonce	session or signed intent
+backend/src/auth.rs	184	nonce	session or signed intent
+backend/src/auth.rs	185	nonce	session or signed intent
+backend/src/auth.rs	209	token	session or signed intent
+backend/src/auth.rs	212	token	session or signed intent
+backend/src/auth.rs	215	token	session or signed intent
+backend/src/auth.rs	223	cookie,token	session or signed intent
+backend/src/auth.rs	225	cookie	session or signed intent
+backend/src/auth.rs	230	cookie	session or signed intent
+backend/src/auth.rs	238	cookie	session or signed intent
+backend/src/auth.rs	239	cookie	session or signed intent
+backend/src/auth.rs	23	cookie	session or signed intent
+backend/src/auth.rs	240	token	session or signed intent
+backend/src/auth.rs	245	cookie	session or signed intent
+backend/src/auth.rs	253	cookie	session or signed intent
+backend/src/auth.rs	263	panic	session or signed intent
+backend/src/auth.rs	276	cookie	session or signed intent
+backend/src/auth.rs	277	cookie,token	session or signed intent
+backend/src/auth.rs	280	token	session or signed intent
+backend/src/auth.rs	282	token	session or signed intent
+backend/src/auth.rs	290	cookie,unsafe	session or signed intent
+backend/src/auth.rs	293	expect	session or signed intent
+backend/src/auth.rs	295	expect	session or signed intent
+backend/src/auth.rs	303	nonce	session or signed intent
+backend/src/auth.rs	30	cookie	session or signed intent
+backend/src/auth.rs	311	nonce	session or signed intent
+backend/src/auth.rs	313	nonce	session or signed intent
+backend/src/auth.rs	31	nonce	session or signed intent
+backend/src/auth.rs	322	unwrap	test assertions and disposable signers
+backend/src/auth.rs	325	unwrap	test assertions and disposable signers
+backend/src/auth.rs	326	unwrap	test assertions and disposable signers
+backend/src/auth.rs	334	unwrap	test assertions and disposable signers
+backend/src/auth.rs	337	unwrap	test assertions and disposable signers
+backend/src/auth.rs	346	nonce	session or signed intent
+backend/src/auth.rs	41	nonce	session or signed intent
+backend/src/auth.rs	4	nonce	session or signed intent
+backend/src/auth.rs	6	signature	session or signed intent
+backend/src/auth.rs	76	expect	session or signed intent
+backend/src/auth.rs	77	expect	session or signed intent
+backend/src/auth.rs	7	cookie,token	session or signed intent
+backend/src/auth.rs	85	nonce	session or signed intent
+backend/src/auth.rs	86	nonce	session or signed intent
+backend/src/auth.rs	87	nonce	session or signed intent
+backend/src/chain.rs	115	expect	validation, diagnostics and explanatory text
+backend/src/chain.rs	120	expect	validation, diagnostics and explanatory text
+backend/src/chain.rs	137	nonce	session or signed intent
+backend/src/chain.rs	141	token	asset or token handling
+backend/src/chain.rs	142	token	asset or token handling
+backend/src/chain.rs	145	token	asset or token handling
+backend/src/chain.rs	148	token	asset or token handling
+backend/src/chain.rs	150	token	asset or token handling
+backend/src/chain.rs	153	token	asset or token handling
+backend/src/chain.rs	154	token	asset or token handling
+backend/src/chain.rs	158	token	asset or token handling
+backend/src/chain.rs	159	token	asset or token handling
+backend/src/chain.rs	277	nonce	session or signed intent
+backend/src/chain.rs	76	nonce	session or signed intent
+backend/src/chain.rs	85	token	asset or token handling
+backend/src/config.rs	162	cookie	configuration and secret redaction
+backend/src/config.rs	166	unwrap	configuration and secret redaction
+backend/src/config.rs	182	unwrap	test assertions and disposable signers
+backend/src/config.rs	187	unwrap	test assertions and disposable signers
+backend/src/config.rs	192	unwrap	test assertions and disposable signers
+backend/src/config.rs	208	unwrap	test assertions and disposable signers
+backend/src/config.rs	214	secret	configuration and secret redaction
+backend/src/config.rs	215	unwrap	test assertions and disposable signers
+backend/src/config.rs	217	secret	configuration and secret redaction
+backend/src/config.rs	39	secret	configuration and secret redaction
+backend/src/config.rs	60	unwrap	configuration and secret redaction
+backend/src/config.rs	64	password	configuration and secret redaction
+backend/src/config.rs	83	unwrap	configuration and secret redaction
+backend/src/config.rs	90	unwrap	configuration and secret redaction
+backend/src/crosschain.rs	151	token	asset or token handling
+backend/src/crosschain.rs	154	token	asset or token handling
+backend/src/crosschain.rs	194	unwrap	fallback behavior
+backend/src/crosschain.rs	195	panic	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	200	token	asset or token handling
+backend/src/crosschain.rs	206	token	asset or token handling
+backend/src/crosschain.rs	215	unwrap	fallback behavior
+backend/src/crosschain.rs	217	unwrap	fallback behavior
+backend/src/crosschain.rs	219	token	asset or token handling
+backend/src/crosschain.rs	220	expect	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	221	token,unwrap	asset or token handling
+backend/src/crosschain.rs	247	expect	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	251	token	asset or token handling
+backend/src/crosschain.rs	252	token	asset or token handling
+backend/src/crosschain.rs	272	expect	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	289	expect	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	328	token	asset or token handling
+backend/src/crosschain.rs	330	token	asset or token handling
+backend/src/crosschain.rs	332	unwrap	fallback behavior
+backend/src/crosschain.rs	356	token	asset or token handling
+backend/src/crosschain.rs	362	unsafe	validation, diagnostics and explanatory text
+backend/src/crosschain.rs	369	token	asset or token handling
+backend/src/crosschain.rs	36	token	asset or token handling
+backend/src/crosschain.rs	371	token	asset or token handling
+backend/src/crosschain.rs	374	token	asset or token handling
+backend/src/crosschain.rs	37	token	asset or token handling
+backend/src/crosschain.rs	38	token	asset or token handling
+backend/src/crosschain.rs	47	token	asset or token handling
+backend/src/crosschain.rs	482	token	asset or token handling
+backend/src/crosschain.rs	483	token	asset or token handling
+backend/src/crosschain.rs	490	token	asset or token handling
+backend/src/crosschain.rs	503	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	504	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	509	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	513	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	519	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	521	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	523	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	534	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	535	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	546	unwrap	test assertions and disposable signers
+backend/src/crosschain.rs	61	token	asset or token handling
+backend/src/crosschain.rs	75	token	asset or token handling
+backend/src/crosschain.rs	76	token	asset or token handling
+backend/src/crosschain.rs	78	expect	validation, diagnostics and explanatory text
+backend/src/defi/exposure.rs	142	unwrap	fallback behavior
+backend/src/defi/exposure.rs	197	unwrap	test assertions and disposable signers
+backend/src/defi/exposure.rs	226	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	101	unwrap	fallback behavior
+backend/src/defi/llama.rs	110	unwrap	fallback behavior
+backend/src/defi/llama.rs	113	unwrap	fallback behavior
+backend/src/defi/llama.rs	115	token,unwrap	asset or token handling
+backend/src/defi/llama.rs	122	expect	validation, diagnostics and explanatory text
+backend/src/defi/llama.rs	144	unwrap	fallback behavior
+backend/src/defi/llama.rs	248	expect	validation, diagnostics and explanatory text
+backend/src/defi/llama.rs	254	unwrap	fallback behavior
+backend/src/defi/llama.rs	272	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	273	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	274	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	275	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	276	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	277	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	278	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	283	token	asset or token handling
+backend/src/defi/llama.rs	292	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	298	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	313	expect	test assertions and disposable signers
+backend/src/defi/llama.rs	316	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	317	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	318	expect,unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	331	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	332	unwrap	test assertions and disposable signers
+backend/src/defi/llama.rs	42	token	asset or token handling
+backend/src/defi/llama.rs	70	token	asset or token handling
+backend/src/defi/recommend.rs	165	token	asset or token handling
+backend/src/defi/recommend.rs	25	expect	validation, diagnostics and explanatory text
+backend/src/defi/risk.rs	172	token	asset or token handling
+backend/src/defi/risk.rs	217	unwrap	fallback behavior
+backend/src/defi/risk.rs	267	expect	validation, diagnostics and explanatory text
+backend/src/defi/risk.rs	334	token	asset or token handling
+backend/src/defi/risk.rs	76	expect	validation, diagnostics and explanatory text
+backend/src/defi/service.rs	36	unwrap	fallback behavior
+backend/src/execution.rs	101	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	104	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	107	nonce	session or signed intent
+backend/src/execution.rs	112	signature	session or signed intent
+backend/src/execution.rs	115	signature	session or signed intent
+backend/src/execution.rs	116	signature	session or signed intent
+backend/src/execution.rs	132	token	asset or token handling
+backend/src/execution.rs	134	signature	session or signed intent
+backend/src/execution.rs	139	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	148	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	149	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	19	nonce	session or signed intent
+backend/src/execution.rs	22	nonce,token	session or signed intent
+backend/src/execution.rs	23	signature,token	session or signed intent
+backend/src/execution.rs	40	signature	session or signed intent
+backend/src/execution.rs	41	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	46	signature	session or signed intent
+backend/src/execution.rs	48	expect,signature	session or signed intent
+backend/src/execution.rs	52	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	53	expect	validation, diagnostics and explanatory text
+backend/src/execution.rs	67	nonce	session or signed intent
+backend/src/execution.rs	76	nonce	session or signed intent
+backend/src/execution.rs	85	nonce,token	session or signed intent
+backend/src/execution.rs	86	nonce	session or signed intent
+backend/src/execution.rs	8	signature	session or signed intent
+backend/src/execution.rs	97	token	asset or token handling
+backend/src/execution.rs	99	nonce	session or signed intent
+backend/src/explanations.rs	42	unwrap	fallback behavior
+backend/src/main.rs	18	unwrap	fallback behavior
+backend/src/networks.rs	141	unwrap	test assertions and disposable signers
+backend/src/networks.rs	142	unwrap	test assertions and disposable signers
+backend/src/networks.rs	144	unwrap	test assertions and disposable signers
+backend/src/portfolio.rs	181	token	asset or token handling
+backend/src/portfolio.rs	187	token	asset or token handling
+backend/src/portfolio.rs	188	token	asset or token handling
+backend/src/portfolio.rs	189	token	asset or token handling
+backend/src/portfolio.rs	191	token	asset or token handling
+backend/src/portfolio.rs	194	token	asset or token handling
+backend/src/portfolio.rs	196	token	asset or token handling
+backend/src/portfolio.rs	199	token	asset or token handling
+backend/src/portfolio.rs	202	token	asset or token handling
+backend/src/portfolio.rs	207	token	asset or token handling
+backend/src/portfolio.rs	208	token	asset or token handling
+backend/src/portfolio.rs	213	token	asset or token handling
+backend/src/portfolio.rs	214	token	asset or token handling
+backend/src/portfolio.rs	227	token	asset or token handling
+backend/src/portfolio.rs	228	token	asset or token handling
+backend/src/portfolio.rs	28	token	asset or token handling
+backend/src/portfolio.rs	56	token	asset or token handling
+backend/src/portfolio.rs	57	token	asset or token handling
+backend/src/portfolio.rs	63	token	asset or token handling
+backend/src/portfolio.rs	67	token	asset or token handling
+backend/src/portfolio.rs	75	token	asset or token handling
+backend/src/portfolio.rs	81	token	asset or token handling
+backend/src/portfolio.rs	97	token	asset or token handling
+backend/src/protocols/aave.rs	104	token	asset or token handling
+backend/src/protocols/aave.rs	107	token	asset or token handling
+backend/src/protocols/aave.rs	271	token	asset or token handling
+backend/src/protocols/aave.rs	273	token	asset or token handling
+backend/src/protocols/aave.rs	403	signature	session or signed intent
+backend/src/protocols/aave.rs	412	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	424	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	434	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	441	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	448	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	472	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	482	unwrap	test assertions and disposable signers
+backend/src/protocols/aave.rs	502	token	asset or token handling
+backend/src/protocols/aave.rs	518	token	asset or token handling
+backend/src/protocols/aave.rs	550	token	asset or token handling
+backend/src/protocols/aave.rs	551	token	asset or token handling
+backend/src/protocols/aave.rs	552	token	asset or token handling
+backend/src/protocols/aave.rs	555	token	asset or token handling
+backend/src/protocols/aave.rs	557	token	asset or token handling
+backend/src/protocols/aave.rs	57	token	asset or token handling
+backend/src/protocols/aave.rs	59	token	asset or token handling
+backend/src/protocols/discovery.rs	22	token	asset or token handling
+backend/src/protocols/discovery.rs	23	nonce,token	session or signed intent
+backend/src/protocols/discovery.rs	25	token	asset or token handling
+backend/src/protocols/discovery.rs	26	token	asset or token handling
+backend/src/protocols/discovery.rs	30	token	asset or token handling
+backend/src/protocols/discovery.rs	58	token	asset or token handling
+backend/src/protocols/discovery.rs	63	token	asset or token handling
+backend/src/protocols/discovery.rs	66	token	asset or token handling
+backend/src/protocols/discovery.rs	67	token	asset or token handling
+backend/src/protocols/discovery.rs	71	token	asset or token handling
+backend/src/protocols/discovery.rs	78	token	asset or token handling
+backend/src/state.rs	28	expect	initialization or invariant
+backend/src/strategy.rs	115	unwrap	fallback behavior
+backend/src/strategy.rs	34	signature	session or signed intent
+backend/src/transactions.rs	118	unwrap	fallback behavior
+backend/src/transactions.rs	129	token	asset or token handling
+backend/src/transactions.rs	131	token	asset or token handling
+backend/src/transactions.rs	147	unwrap	fallback behavior
+backend/src/transactions.rs	159	unwrap	fallback behavior
+backend/src/transactions.rs	229	unwrap	fallback behavior
+backend/src/transactions.rs	232	unwrap	fallback behavior
+backend/src/transactions.rs	257	nonce	session or signed intent
+backend/src/transactions.rs	283	unwrap	fallback behavior
+backend/src/transactions.rs	290	unwrap	fallback behavior
+backend/src/transactions.rs	291	nonce	session or signed intent
+backend/src/transactions.rs	332	unwrap	fallback behavior
+backend/src/transactions.rs	340	nonce	session or signed intent
+backend/src/transactions.rs	346	nonce	session or signed intent
+backend/src/transactions.rs	350	nonce	session or signed intent
+backend/src/transactions.rs	355	nonce	session or signed intent
+backend/src/transactions.rs	383	nonce	session or signed intent
+backend/src/transactions.rs	408	nonce	session or signed intent
+backend/src/transactions.rs	425	nonce	session or signed intent
+backend/src/transactions.rs	478	nonce	session or signed intent
+backend/src/transactions.rs	489	unwrap	fallback behavior
+backend/src/transactions.rs	493	expect	validation, diagnostics and explanatory text
+backend/src/transactions.rs	495	signature	session or signed intent
+backend/src/transactions.rs	504	nonce	session or signed intent
+backend/src/transactions.rs	512	nonce	session or signed intent
+backend/src/transactions.rs	529	expect	validation, diagnostics and explanatory text
+backend/src/transactions.rs	59	nonce	session or signed intent
+backend/src/transactions.rs	60	nonce	session or signed intent
+backend/src/transactions.rs	617	unwrap	fallback behavior
+backend/src/transactions.rs	659	unwrap	fallback behavior
+backend/src/tx_integrity.rs	106	nonce	session or signed intent
+backend/src/tx_integrity.rs	107	nonce	session or signed intent
+backend/src/tx_integrity.rs	109	nonce	session or signed intent
+backend/src/tx_integrity.rs	110	nonce	session or signed intent
+backend/src/tx_integrity.rs	139	nonce	session or signed intent
+backend/src/tx_integrity.rs	160	nonce	session or signed intent
+backend/src/tx_integrity.rs	173	nonce	session or signed intent
+backend/src/tx_integrity.rs	180	nonce	session or signed intent
+backend/src/tx_integrity.rs	19	signature	session or signed intent
+backend/src/tx_integrity.rs	206	nonce	session or signed intent
+backend/src/tx_integrity.rs	207	nonce	session or signed intent
+backend/src/tx_integrity.rs	208	nonce	session or signed intent
+backend/src/tx_integrity.rs	209	nonce	session or signed intent
+backend/src/tx_integrity.rs	210	nonce	session or signed intent
+backend/src/tx_integrity.rs	235	panic	test assertions and disposable signers
+backend/src/tx_integrity.rs	254	nonce	session or signed intent
+backend/src/tx_integrity.rs	25	nonce	session or signed intent
+backend/src/tx_integrity.rs	36	nonce	session or signed intent
+backend/src/tx_integrity.rs	49	nonce	session or signed intent
+backend/src/tx_integrity.rs	6	nonce	session or signed intent
+backend/src/tx_integrity.rs	72	nonce	session or signed intent
+backend/src/tx_integrity.rs	73	nonce	session or signed intent
+backend/src/tx_integrity.rs	74	nonce	session or signed intent
+backend/src/tx_integrity.rs	75	nonce	session or signed intent
+backend/src/tx_integrity.rs	7	nonce	session or signed intent
+backend/src/units.rs	16	token	asset or token handling
+backend/src/units.rs	45	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	104	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	110	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	113	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	117	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	124	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	125	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	128	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	129	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	131	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	133	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	134	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	135	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	137	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	138	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	149	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	150	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	152	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	153	cookie	test assertions and disposable signers
+backend/tests/common/mod.rs	157	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	158	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	164	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	166	nonce,unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	167	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	168	signature	test assertions and disposable signers
+backend/tests/common/mod.rs	174	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	175	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	184	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	204	nonce,unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	205	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	211	nonce	test assertions and disposable signers
+backend/tests/common/mod.rs	219	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	43	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	44	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	50	panic,unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	60	panic	test assertions and disposable signers
+backend/tests/common/mod.rs	63	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	66	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	71	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	77	expect	test assertions and disposable signers
+backend/tests/common/mod.rs	78	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	79	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	80	unwrap	test assertions and disposable signers
+backend/tests/common/mod.rs	81	expect	test assertions and disposable signers
+backend/tests/integration.rs	120	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	121	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	123	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	129	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	131	signature	test assertions and disposable signers
+backend/tests/integration.rs	142	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	148	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	153	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	154	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	158	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	160	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	167	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	183	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	191	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	192	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	195	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	202	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	208	unsafe	test assertions and disposable signers
+backend/tests/integration.rs	222	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	256	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	260	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	30	cookie,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	31	cookie	test assertions and disposable signers
+backend/tests/integration.rs	33	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	351	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	352	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	35	token	test assertions and disposable signers
+backend/tests/integration.rs	362	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	367	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	36	cookie,token	test assertions and disposable signers
+backend/tests/integration.rs	370	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	372	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	376	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	377	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	37	token	test assertions and disposable signers
+backend/tests/integration.rs	384	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	38	token	test assertions and disposable signers
+backend/tests/integration.rs	393	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	394	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	396	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	399	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	39	token	test assertions and disposable signers
+backend/tests/integration.rs	406	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	40	token	test assertions and disposable signers
+backend/tests/integration.rs	410	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	43	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	440	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	44	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	468	unsafe	test assertions and disposable signers
+backend/tests/integration.rs	485	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	486	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	487	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	48	nonce	test assertions and disposable signers
+backend/tests/integration.rs	490	nonce	test assertions and disposable signers
+backend/tests/integration.rs	492	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	508	nonce	test assertions and disposable signers
+backend/tests/integration.rs	509	nonce	test assertions and disposable signers
+backend/tests/integration.rs	50	nonce	test assertions and disposable signers
+backend/tests/integration.rs	515	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	523	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	52	nonce,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	531	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	53	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	543	nonce	test assertions and disposable signers
+backend/tests/integration.rs	544	nonce,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	545	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	546	nonce,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	547	signature	test assertions and disposable signers
+backend/tests/integration.rs	54	signature	test assertions and disposable signers
+backend/tests/integration.rs	550	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	552	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	554	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	558	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	562	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	56	signature	test assertions and disposable signers
+backend/tests/integration.rs	579	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	580	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	581	cookie,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	582	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	583	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	58	signature	test assertions and disposable signers
+backend/tests/integration.rs	593	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	598	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	599	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	601	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	602	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	60	nonce	test assertions and disposable signers
+backend/tests/integration.rs	616	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	620	seed	test assertions and disposable signers
+backend/tests/integration.rs	621	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	623	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	629	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	62	nonce,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	635	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	638	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	63	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	641	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	64	signature	test assertions and disposable signers
+backend/tests/integration.rs	656	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	67	nonce	test assertions and disposable signers
+backend/tests/integration.rs	68	nonce,unwrap	test assertions and disposable signers
+backend/tests/integration.rs	69	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	70	signature	test assertions and disposable signers
+backend/tests/integration.rs	72	cookie	test assertions and disposable signers
+backend/tests/integration.rs	81	cookie	test assertions and disposable signers
+backend/tests/integration.rs	96	unwrap	test assertions and disposable signers
+docker-compose.yml	7	password	deployment and CI defaults
+frontend/app/cross-chain/page.tsx	103	token	asset or token handling
+frontend/app/cross-chain/page.tsx	106	token	asset or token handling
+frontend/app/cross-chain/page.tsx	107	token	asset or token handling
+frontend/app/cross-chain/page.tsx	112	token	asset or token handling
+frontend/app/cross-chain/page.tsx	114	token	asset or token handling
+frontend/app/cross-chain/page.tsx	115	token	asset or token handling
+frontend/app/cross-chain/page.tsx	146	expect	validation, diagnostics and explanatory text
+frontend/app/cross-chain/page.tsx	147	expect	validation, diagnostics and explanatory text
+frontend/app/cross-chain/page.tsx	16	token	asset or token handling
+frontend/app/cross-chain/page.tsx	189	token	asset or token handling
+frontend/app/cross-chain/page.tsx	194	token	asset or token handling
+frontend/app/cross-chain/page.tsx	19	token	asset or token handling
+frontend/app/cross-chain/page.tsx	215	token	asset or token handling
+frontend/app/cross-chain/page.tsx	223	token	asset or token handling
+frontend/app/cross-chain/page.tsx	36	token	asset or token handling
+frontend/app/cross-chain/page.tsx	37	token	asset or token handling
+frontend/app/opportunities/page.tsx	139	signature	session or signed intent
+frontend/app/opportunities/page.tsx	66	expect	validation, diagnostics and explanatory text
+frontend/app/page.tsx	36	token	asset or token handling
+frontend/app/portfolio/page.tsx	220	token	asset or token handling
+frontend/app/portfolio/page.tsx	225	token	asset or token handling
+frontend/app/portfolio/page.tsx	227	token	asset or token handling
+frontend/app/portfolio/page.tsx	253	token	asset or token handling
+frontend/app/portfolio/page.tsx	262	token	asset or token handling
+frontend/app/portfolio/page.tsx	264	token	asset or token handling
+frontend/app/portfolio/page.tsx	265	token	asset or token handling
+frontend/app/portfolio/page.tsx	266	token	asset or token handling
+frontend/app/portfolio/page.tsx	270	token	asset or token handling
+frontend/app/portfolio/page.tsx	276	token	asset or token handling
+frontend/app/portfolio/page.tsx	43	token	asset or token handling
+frontend/app/portfolio/page.tsx	63	token	asset or token handling
+frontend/app/portfolio/page.tsx	65	token	asset or token handling
+frontend/app/portfolio/page.tsx	69	token	asset or token handling
+frontend/app/portfolio/page.tsx	73	token	asset or token handling
+frontend/app/positions/page.tsx	152	token	asset or token handling
+frontend/app/positions/page.tsx	156	token	asset or token handling
+frontend/app/positions/page.tsx	189	token	asset or token handling
+frontend/app/positions/page.tsx	192	token	asset or token handling
+frontend/app/positions/page.tsx	24	token	asset or token handling
+frontend/app/positions/page.tsx	33	token	asset or token handling
+frontend/app/positions/page.tsx	34	token	asset or token handling
+frontend/app/positions/page.tsx	94	token	asset or token handling
+frontend/app/positions/page.tsx	95	token	asset or token handling
+frontend/app/security/page.tsx	35	cookie	session or signed intent
+frontend/app/security/page.tsx	42	token	asset or token handling
+frontend/components/providers.tsx	102	signature	session or signed intent
+frontend/components/providers.tsx	85	nonce	session or signed intent
+frontend/components/providers.tsx	86	nonce	session or signed intent
+frontend/components/providers.tsx	97	nonce	session or signed intent
+frontend/components/providers.tsx	99	signature	session or signed intent
+frontend/components/shell.tsx	183	signature	session or signed intent
+frontend/components/tx-flow.tsx	182	token	asset or token handling
+frontend/components/tx-flow.tsx	185	token	asset or token handling
+frontend/components/tx-flow.tsx	19	token	asset or token handling
+frontend/components/tx-flow.tsx	201	expect	validation, diagnostics and explanatory text
+frontend/e2e/measure.mjs	11	cookie	test assertions and disposable signers
+frontend/e2e/measure.mjs	15	cookie	test assertions and disposable signers
+frontend/e2e/measure.mjs	16	cookie	test assertions and disposable signers
+frontend/e2e/measure.mjs	19	nonce	test assertions and disposable signers
+frontend/e2e/measure.mjs	29	nonce	test assertions and disposable signers
+frontend/e2e/measure.mjs	34	signature	test assertions and disposable signers
+frontend/e2e/measure.mjs	7	cookie	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	10	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	1	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	33	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	47	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	54	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	55	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	64	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	66	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	76	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	78	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	80	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	82	expect	test assertions and disposable signers
+frontend/lib/api.ts	8	cookie	session or signed intent
+frontend/lib/types.ts	10	token	asset or token handling
+frontend/lib/types.ts	48	nonce	session or signed intent
+frontend/lib/types.ts	69	token	asset or token handling
+frontend/lib/types.ts	70	expect,token	asset or token handling
+frontend/lib/types.ts	73	token	asset or token handling
+frontend/lib/wallet.ts	44	nonce	session or signed intent
+frontend/lib/wallet.ts	48	nonce	session or signed intent
+frontend/tests/api.test.ts	11	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	13	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	14	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	18	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	1	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	23	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	24	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	28	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	30	expect	test assertions and disposable signers
+frontend/tests/api.test.ts	34	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	13	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	15	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	16	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	18	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	20	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	24	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	32	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	34	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	38	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	3	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	44	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	53	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	55	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	58	expect	test assertions and disposable signers
+frontend/tests/components.test.tsx	9	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	10	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	13	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	14	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	15	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	16	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	19	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	1	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	20	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	21	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	24	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	25	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	26	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	27	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	30	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	31	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	32	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	33	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	37	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	38	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	6	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	7	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	8	expect	test assertions and disposable signers
+frontend/tests/format.test.ts	9	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	19	nonce	test assertions and disposable signers
+frontend/tests/wallet.test.ts	1	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	20	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	22	nonce	test assertions and disposable signers
+frontend/tests/wallet.test.ts	29	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	33	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	37	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	42	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	44	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	48	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	53	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	54	expect	test assertions and disposable signers
+scripts/e2e-smoke.sh	45	nonce	test assertions and disposable signers
+scripts/e2e-smoke.sh	46	nonce	test assertions and disposable signers
+scripts/e2e-smoke.sh	47	nonce	test assertions and disposable signers
+scripts/e2e-smoke.sh	49	signature	test assertions and disposable signers

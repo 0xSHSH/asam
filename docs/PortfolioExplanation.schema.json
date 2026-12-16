@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PortfolioExplanation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "valuation",
+    "limitations"
+  ],
+  "properties": {
+    "valuation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

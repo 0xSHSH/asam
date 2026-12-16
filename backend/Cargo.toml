@@ -1,0 +1,48 @@
+[package]
+name = "asam-backend"
+description = "ASAM API server: SIWE auth, portfolio, DeFi opportunity pipeline, risk engine, agents"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "asam"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "sync"] }
+axum = { version = "0.8", features = ["macros"] }
+axum-extra = { version = "0.10", features = ["cookie"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "cors", "request-id", "timeout", "set-header", "util"] }
+tower_governor = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "migrate", "uuid", "chrono", "rust_decimal", "json"] }
+rust_decimal = { version = "1", features = ["serde-with-str", "macros", "maths"] }
+bytes = "1"
+time = "0.3"
+rust_decimal_macros = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+alloy = { version = "1", default-features = false, features = ["std", "provider-http", "rpc-types", "sol-types", "contract", "signers", "reqwest", "rpc-client", "consensus", "eips", "network", "k256"] }
+rand = "0.9"
+hex = "0.4"
+url = "2"
+dotenvy = "0.15"
+utoipa = { version = "5", features = ["axum_extras", "chrono", "uuid", "decimal"] }
+async-trait = "0.1"
+futures-util = "0.3"
+http = "1"
+
+[dev-dependencies]
+wiremock = "0.6"
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+alloy = { version = "1", default-features = false, features = ["signer-local", "signers"] }
