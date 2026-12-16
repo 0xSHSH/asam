@@ -4,7 +4,7 @@ ASAM is a non-custodial Ethereum portfolio and transaction review app. Sign in w
 
 **Start on a local chain with a disposable wallet.** A successful simulation does not move funds. ASAM marks a transaction confirmed only after a successful receipt and the network's confirmation threshold. Safe execution also requires a matching success event.
 
-[Build](#build) · [Run locally](#run-locally) · [Run the tests](#run-the-tests) · [Capability matrix](docs/CAPABILITIES.md) · [Release build and test output](verification/release.txt)
+[Build](#build) · [Run locally](#run-locally) · [Run the tests](#run-the-tests) · [Capability matrix](docs/CAPABILITIES.md) · [Latest test output](verification/integration-update.txt)
 
 ## Build
 
@@ -112,15 +112,19 @@ python3 scripts/bundle.py
 
 - **Cast smoke test** signs in, checks cross-origin rejection, submits a local transfer and verifies the receipt and recipient balance. It also checks that unlimited approval is refused.
 - **Playwright** uses injected test wallets and three local Anvil instances. One flow reviews a transfer and cancels before broadcast. The other collects two Safe approvals, executes the transfer and checks the recipient's balance. IDs 1 and 8453 exercise mainnet rules against local fixtures.
-- **Optional MetaMask check** uses a fresh profile. Set `METAMASK_DIR` to a verified unpacked extension with Playwright Chromium installed. It checks injection and pending connection only. Real-extension signing remains untested.
+- **Optional MetaMask check** uses a fresh profile. Set `METAMASK_DIR` to a verified unpacked extension with Playwright Chromium installed. It checks injection and pending connection only. A separate [Rivet extension test](verification/wallet-extension.txt) verified sign-in and logout with an Anvil development account. Consumer wallet signing remains unverified.
 
 The end-to-end scripts default to `target/debug/asam` when `ASAM_BIN` is unset. Rust integration tests and the Playwright fixture leave their databases available for inspection. Use a fresh database for each browser run.
+
+## Free checks
+
+See [wallet, testnet and hosted model checks](docs/TESTNET.md) for a no-spend sign-in test, a read-only Sepolia receipt check and a public model diagnostic using synthetic data. The diagnostic shares the application’s validator and fails if the model returns an unsupported answer. It does not enable hosted explanations for users.
 
 ## What to review before live use
 
 - [Configuration and deployment](docs/DEPLOYMENT.md) covers verified contract addresses, mainnet opt-in and Safe approvals. Safe signatures are usable authorizations. Expiry in the local database cannot revoke a copied signature.
 - [Architecture and API](docs/ARCHITECTURE.md) explains transaction binding, alert delivery and estimated price P&L. The portfolio covers tracked assets and estimates price changes. It omits realized gains and some protocol balances.
 - [Security and performance](docs/HARDENING.md) documents the database review, remaining risks and local measurements.
-- [Capability matrix](docs/CAPABILITIES.md) distinguishes local checks from live coverage. Live checks were limited to empty-account Ethereum reads and a LI.FI quote and router check. Full-stack Docker, hosted explanations and live execution remain unverified.
+- [Capability matrix](docs/CAPABILITIES.md) distinguishes local checks from live coverage. Live checks include read-only Ethereum queries, a Sepolia quote and simulation, and receipt checks for a historical bridge transfer. No new public-chain transfer was broadcast. Full-stack Docker and production OpenAI calls remain unverified.
 
 The Rust workspace builds `backend/` and the Next.js app lives in `frontend/`. The original code in `legacy/` is excluded from the workspace and the test results above.

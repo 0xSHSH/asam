@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildSiweMessage, ensureChain, requestAccount, sendTransaction, WalletError } from "@/lib/wallet";
+import { buildSiweMessage, ensureChain, personalSign, requestAccount, sendTransaction, WalletError } from "@/lib/wallet";
 
 // A scripted EIP-1193 wallet stands in for the browser extension (the real signing happens in the extension).
 function mockWallet(handlers: Record<string, (params?: unknown) => unknown>) {
@@ -25,6 +25,11 @@ describe("SIWE message", () => {
 });
 
 describe("wallet helpers", () => {
+  it("sends personal_sign as UTF-8 hex with the signer second", async () => {
+    const req = mockWallet({ personal_sign: () => "signature" });
+    await expect(personalSign("0xabc", "ASAM\n€")).resolves.toBe("signature");
+    expect(req).toHaveBeenCalledWith({ method: "personal_sign", params: ["0x4153414d0ae282ac", "0xabc"] });
+  });
   it("explains when no wallet is installed", async () => {
     await expect(requestAccount()).rejects.toThrow(/No browser wallet/);
   });

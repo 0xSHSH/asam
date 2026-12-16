@@ -1,6 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 import {
   Wallet,
+  getBytes,
+  toUtf8String,
   id,
   JsonRpcProvider,
   parseEther,
@@ -26,9 +28,10 @@ test("two distinct owners approve and execute a native Safe transfer on local An
         if (method === "eth_chainId") return "0x7a69";
         if (
           method === "personal_sign" &&
-          params[0].startsWith("127.0.0.1:3000 wants you to sign in")
+          params[1] === wallet.address &&
+          toUtf8String(getBytes(params[0])).startsWith("127.0.0.1:3000 wants you to sign in")
         )
-          return wallet.signMessage(params[0]);
+          return wallet.signMessage(getBytes(params[0]));
         if (method === "eth_signTypedData_v4") {
           const typed = JSON.parse(params[1]);
           expect(typed.domain.chainId).toBe(31337);

@@ -1,0 +1,22 @@
+Selected Playwright observations from a fresh, isolated browser profile.
+Rivet 0.0.14, upstream release v0.0.0-nightly.fd94089
+Chrome for Testing 129.0.6668.100, local Anvil 31337, disposable development account.
+The extension and Anvil handled signing. No injected test provider or consumer wallet was used.
+
+Before encoding the SIWE bytes, Rivet reported Invalid byte sequence.
+After the fix the extension displayed Sign Message Request and the application verified the signature.
+
+200 http://127.0.0.1:3002/api/auth/nonce
+200 http://127.0.0.1:3002/api/auth/verify
+200 http://127.0.0.1:3002/api/auth/me
+200 http://127.0.0.1:3002/api/portfolio?chain_id=31337
+Signed in true
+204 http://127.0.0.1:3002/api/auth/logout
+401 http://127.0.0.1:3002/api/auth/me
+Sign-out verified true
+
+b61d8458a80c03ec1afb5cbe8ee2e18261a77bb49ec4d77cbe1f9f09c82ac799  extension.zip
+ sessions | revoked | transactions
+----------+---------+--------------
+        1 |       1 |            0
+(1 row)

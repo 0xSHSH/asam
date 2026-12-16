@@ -1,0 +1,30 @@
+Selected output for the wallet and hosted model update
+
++ cargo test --release --locked --workspace -- --test-threads=2
+    Finished `release` profile [optimized] target(s) in 3m 48s
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.60s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
++ cargo clippy --locked --release --workspace --all-targets -- -D warnings
+    Finished `release` profile [optimized] target(s) in 3m 37s
++ cargo build --locked --release --workspace
+    Finished `release` profile [optimized] target(s) in 3m 18s
+
++ npm run typecheck
++ npm run lint
++ npm test
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+
+✓ Compiled successfully in 58s
+  Finished TypeScript in 30.0s ...
+✓ Generating static pages using 2 workers (13/13) in 3.0s
+
+{"chains":{"1":"ok","8453":"ok","31337":"ok"},"database":true,"ready":true}
+  ✓  1 e2e/safe.spec.ts:12:1 › two distinct owners approve and execute a native Safe transfer on local Anvil (17.4s)
+  ✓  2 e2e/wallet.spec.ts:4:1 › SIWE to explicit confirmation with an injected test wallet (10.4s)
+  2 passed (34.4s)
+
+Negative test of the browser fixture readiness check against the Sepolia preview
+AssertionError [ERR_ASSERTION]: Refusing to run wallet fixtures against an unexpected server

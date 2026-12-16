@@ -1,0 +1,15 @@
+Sign-in verified true
+Readiness {"chains":{"84532":"ok","11155111":"ok"},"database":true,"ready":true}
+LI.FI 11155111 84532 lifiIntents 1000000000000000 249374999999998 quoted 0xeCeC3970Ca674278DA8D9B1c484ACaF6B20181F5
+Native value matches true
+Deployment matches true
+Ethereum Sepolia block 12351170
+Code bytes 254
+Actual balance (wei) 0
+eth_call with temporary sender balance override (1 test ETH) {"jsonrpc":"2.0","id":1,"result":"0x"}
+No transaction submitted
+
+Historical transfer selected from LI.FI analytics. This was not an ASAM submission.
+Chain 11155111, transaction 0x12c66aa83cf0237875a1688df2298b9a6b1e0b6d1477c941e4ac43acf908ad09, block 12176490, successful, 174714 confirmations
+LI.FI DONE / COMPLETED with matching destination hash
+Chain 84532, transaction 0x216978a189f2fc7d7deb5d622e1d1ea59649b2961d1fe9f286d2e294215d0c4e, block 61362246, successful, 11261874 confirmations

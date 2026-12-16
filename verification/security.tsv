@@ -3,12 +3,17 @@ file	line	terms	review area
 .env.example	8	cookie	deployment and CI defaults
 .github/workflows/ci.yml	12	password	deployment and CI defaults
 .github/workflows/ci.yml	50	password	deployment and CI defaults
+backend/examples/hosted_demo.rs	13	token	test assertions and disposable signers
 backend/examples/safe_anvil.rs	16	token	test assertions and disposable signers
 backend/examples/safe_anvil.rs	19	unwrap	test assertions and disposable signers
 backend/examples/safe_anvil.rs	28	unwrap	test assertions and disposable signers
 backend/examples/safe_anvil.rs	30	unwrap	test assertions and disposable signers
 backend/examples/safe_anvil.rs	33	unwrap	test assertions and disposable signers
 backend/examples/safe_anvil.rs	44	token	test assertions and disposable signers
+backend/examples/sepolia_receipts.rs	25	expect	test assertions and disposable signers
+backend/examples/sepolia_receipts.rs	26	expect	test assertions and disposable signers
+backend/examples/sepolia_receipts.rs	27	expect	test assertions and disposable signers
+backend/examples/sepolia_receipts.rs	29	unwrap	test assertions and disposable signers
 backend/migrations/0001_init.sql	10	nonce	session or signed intent
 backend/migrations/0001_init.sql	11	nonce	session or signed intent
 backend/migrations/0001_init.sql	15	nonce	session or signed intent
@@ -247,7 +252,9 @@ backend/src/execution.rs	86	nonce	session or signed intent
 backend/src/execution.rs	8	signature	session or signed intent
 backend/src/execution.rs	97	token	asset or token handling
 backend/src/execution.rs	99	nonce	session or signed intent
-backend/src/explanations.rs	42	unwrap	fallback behavior
+backend/src/explanations.rs	72	unwrap	fallback behavior
+backend/src/explanations.rs	82	unwrap	initialization or invariant
+backend/src/explanations.rs	92	unwrap	initialization or invariant
 backend/src/main.rs	18	unwrap	fallback behavior
 backend/src/networks.rs	141	unwrap	test assertions and disposable signers
 backend/src/networks.rs	142	unwrap	test assertions and disposable signers
@@ -617,22 +624,22 @@ frontend/e2e/metamask.mjs	24	expect	test assertions and disposable signers
 frontend/e2e/metamask.mjs	25	expect	test assertions and disposable signers
 frontend/e2e/metamask.mjs	26	signature	test assertions and disposable signers
 frontend/e2e/metamask.mjs	2	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	101	expect	test assertions and disposable signers
 frontend/e2e/safe.spec.ts	104	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	106	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	107	expect	test assertions and disposable signers
 frontend/e2e/safe.spec.ts	109	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	14	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	15	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	112	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	16	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	17	expect	test assertions and disposable signers
 frontend/e2e/safe.spec.ts	1	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	34	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	35	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	37	expect	test assertions and disposable signers
 frontend/e2e/safe.spec.ts	38	expect	test assertions and disposable signers
 frontend/e2e/safe.spec.ts	41	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	48	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	57	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	79	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	84	expect	test assertions and disposable signers
-frontend/e2e/safe.spec.ts	90	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	44	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	51	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	60	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	82	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	87	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	93	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	10	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	1	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	33	expect	test assertions and disposable signers
@@ -705,15 +712,19 @@ frontend/tests/wallet.test.ts	19	nonce	test assertions and disposable signers
 frontend/tests/wallet.test.ts	1	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	20	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	22	nonce	test assertions and disposable signers
-frontend/tests/wallet.test.ts	29	expect	test assertions and disposable signers
-frontend/tests/wallet.test.ts	33	expect	test assertions and disposable signers
-frontend/tests/wallet.test.ts	37	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	29	signature	test assertions and disposable signers
+frontend/tests/wallet.test.ts	30	expect,signature	test assertions and disposable signers
+frontend/tests/wallet.test.ts	31	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	34	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	38	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	42	expect	test assertions and disposable signers
-frontend/tests/wallet.test.ts	44	expect	test assertions and disposable signers
-frontend/tests/wallet.test.ts	48	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	47	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	49	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	53	expect	test assertions and disposable signers
-frontend/tests/wallet.test.ts	54	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	58	expect	test assertions and disposable signers
+frontend/tests/wallet.test.ts	59	expect	test assertions and disposable signers
 scripts/e2e-smoke.sh	47	nonce	test assertions and disposable signers
 scripts/e2e-smoke.sh	48	nonce	test assertions and disposable signers
 scripts/e2e-smoke.sh	49	nonce	test assertions and disposable signers
 scripts/e2e-smoke.sh	51	signature	test assertions and disposable signers
+scripts/e2e.sh	52	expect	test assertions and disposable signers

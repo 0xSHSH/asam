@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { Wallet, id, JsonRpcProvider, parseEther, toQuantity } from "ethers";
+import { Wallet, getBytes, toUtf8String, id, JsonRpcProvider, parseEther, toQuantity } from "ethers";
 
 test("SIWE to explicit confirmation with an injected test wallet", async ({
   page,
@@ -26,9 +26,9 @@ test("SIWE to explicit confirmation with an injected test wallet", async ({
       if (
         method === "personal_sign" &&
         params[1] === wallet.address &&
-        params[0].startsWith("127.0.0.1:3000 wants you to sign in")
+        toUtf8String(getBytes(params[0])).startsWith("127.0.0.1:3000 wants you to sign in")
       )
-        return wallet.signMessage(params[0]);
+        return wallet.signMessage(getBytes(params[0]));
       if (method === "eth_sendTransaction") sent = true;
       throw Error("Unexpected wallet request " + method);
     },

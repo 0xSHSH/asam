@@ -1,0 +1,3 @@
+Synthetic test only. Hosted model Qwen3.5-0.8B-Q3_K_M.gguf
+Portfolio verified without fallback: {"valuation":["Test balance is 5 units."],"limitations":["Test prices are unavailable."]}
+Opportunity verified without fallback: {"reasons":["Test rate is 3%."],"risks":["Rates can change."],"costs":["Test fee is USD 1."]}

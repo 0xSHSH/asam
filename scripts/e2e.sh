@@ -36,9 +36,22 @@ cd frontend
 node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000 >"$logs/web" 2>&1 & pids+=($!)
 for i in {1..60}; do
  for pid in "${pids[@]}"; do kill -0 "$pid"; done
- if curl -fs http://127.0.0.1:3000/api/ready; then break; fi
+ if curl -fs http://127.0.0.1:3000/api/ready -o "$logs/ready.json"; then break; fi
  sleep 1
 done
+# A different server can answer while the fixture processes are still binding.
+for pid in "${pids[@]}"; do kill -0 "$pid"; done
+node --input-type=module - "$logs/ready.json" <<'JS'
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const status = JSON.parse(readFileSync(process.argv[2], "utf8"));
+assert.deepEqual(status, {
+  database: true,
+  ready: true,
+  chains: { 1: "ok", 8453: "ok", 31337: "ok" },
+}, "Refusing to run wallet fixtures against an unexpected server");
+console.log(JSON.stringify(status));
+JS
 if [[ -n "${METAMASK_DIR:-}" ]]; then node e2e/metamask.mjs; fi
 npm run e2e
 RPC_LOG="$logs/rpc" node e2e/measure.mjs

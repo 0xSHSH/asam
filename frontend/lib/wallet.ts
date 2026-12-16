@@ -50,7 +50,9 @@ export function buildSiweMessage(p: { domain: string; address: string; uri: stri
 }
 
 export async function personalSign(address: string, message: string): Promise<string> {
-  try { return (await getProvider().request({ method: "personal_sign", params: [message, address] })) as string; } catch (e) { return wrap(e); }
+  // Pass the exact EIP-4361 UTF-8 bytes as JSON-RPC DATA, including line breaks.
+  const data = "0x" + Array.from(new TextEncoder().encode(message), (b) => b.toString(16).padStart(2, "0")).join("");
+  try { return (await getProvider().request({ method: "personal_sign", params: [data, address] })) as string; } catch (e) { return wrap(e); }
 }
 
 /** Ask the wallet to sign AND broadcast. Returns the tx hash. */
