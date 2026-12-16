@@ -19,6 +19,9 @@ backend/migrations/0001_init.sql	9	nonce	session or signed intent
 backend/migrations/0002_tx_integrity.sql	5	nonce	session or signed intent
 backend/migrations/0003_activity.sql	38	token	asset or token handling
 backend/migrations/0003_activity.sql	39	token	asset or token handling
+backend/migrations/0004_safe.sql	1	nonce,signature	session or signed intent
+backend/migrations/0004_safe.sql	2	signature	session or signed intent
+backend/migrations/0004_safe.sql	6	signature	session or signed intent
 backend/src/activity.rs	13	cookie	session or signed intent
 backend/src/activity.rs	2	cookie	session or signed intent
 backend/src/activity.rs	33	cookie	session or signed intent
@@ -27,8 +30,6 @@ backend/src/activity.rs	37	token	session or signed intent
 backend/src/activity.rs	44	token	session or signed intent
 backend/src/activity.rs	46	token	session or signed intent
 backend/src/activity.rs	53	token	session or signed intent
-backend/src/activity.rs	69	token	session or signed intent
-backend/src/activity.rs	70	token	session or signed intent
 backend/src/agents.rs	104	unwrap	fallback behavior
 backend/src/agents.rs	190	unwrap	fallback behavior
 backend/src/agents.rs	286	signature	session or signed intent
@@ -43,9 +44,9 @@ backend/src/api.rs	237	cookie	session or signed intent
 backend/src/api.rs	250	nonce	session or signed intent
 backend/src/api.rs	259	token	asset or token handling
 backend/src/api.rs	260	token	asset or token handling
-backend/src/api.rs	304	expect	initialization or invariant
-backend/src/api.rs	321	unwrap	fallback behavior
-backend/src/api.rs	333	expect	initialization or invariant
+backend/src/api.rs	305	expect	initialization or invariant
+backend/src/api.rs	322	unwrap	fallback behavior
+backend/src/api.rs	334	expect	initialization or invariant
 backend/src/auth.rs	100	nonce	session or signed intent
 backend/src/auth.rs	105	signature	session or signed intent
 backend/src/auth.rs	106	signature	session or signed intent
@@ -306,6 +307,20 @@ backend/src/protocols/discovery.rs	66	token	asset or token handling
 backend/src/protocols/discovery.rs	67	token	asset or token handling
 backend/src/protocols/discovery.rs	71	token	asset or token handling
 backend/src/protocols/discovery.rs	78	token	asset or token handling
+backend/src/returns.sql	15	token	asset or token handling
+backend/src/returns.sql	19	token	asset or token handling
+backend/src/returns.sql	25	token	asset or token handling
+backend/src/returns.sql	26	token	asset or token handling
+backend/src/safe_api.rs	12	signature	session or signed intent
+backend/src/safe_api.rs	26	signature	session or signed intent
+backend/src/safe_api.rs	51	nonce	session or signed intent
+backend/src/safe_api.rs	67	signature	session or signed intent
+backend/src/safe_api.rs	68	signature	session or signed intent
+backend/src/safe_api.rs	70	signature	session or signed intent
+backend/src/safe_api.rs	72	signature	session or signed intent
+backend/src/safe_api.rs	75	signature	session or signed intent
+backend/src/safe_api.rs	82	signature	session or signed intent
+backend/src/safe_api.rs	96	nonce	session or signed intent
 backend/src/state.rs	28	expect	initialization or invariant
 backend/src/strategy.rs	115	unwrap	fallback behavior
 backend/src/strategy.rs	34	signature	session or signed intent
@@ -316,29 +331,29 @@ backend/src/transactions.rs	147	unwrap	fallback behavior
 backend/src/transactions.rs	159	unwrap	fallback behavior
 backend/src/transactions.rs	229	unwrap	fallback behavior
 backend/src/transactions.rs	232	unwrap	fallback behavior
-backend/src/transactions.rs	257	nonce	session or signed intent
-backend/src/transactions.rs	283	unwrap	fallback behavior
-backend/src/transactions.rs	290	unwrap	fallback behavior
-backend/src/transactions.rs	291	nonce	session or signed intent
-backend/src/transactions.rs	332	unwrap	fallback behavior
-backend/src/transactions.rs	340	nonce	session or signed intent
-backend/src/transactions.rs	346	nonce	session or signed intent
-backend/src/transactions.rs	350	nonce	session or signed intent
-backend/src/transactions.rs	355	nonce	session or signed intent
-backend/src/transactions.rs	383	nonce	session or signed intent
-backend/src/transactions.rs	408	nonce	session or signed intent
-backend/src/transactions.rs	425	nonce	session or signed intent
-backend/src/transactions.rs	478	nonce	session or signed intent
-backend/src/transactions.rs	489	unwrap	fallback behavior
-backend/src/transactions.rs	493	expect	validation, diagnostics and explanatory text
-backend/src/transactions.rs	495	signature	session or signed intent
-backend/src/transactions.rs	504	nonce	session or signed intent
-backend/src/transactions.rs	512	nonce	session or signed intent
-backend/src/transactions.rs	529	expect	validation, diagnostics and explanatory text
+backend/src/transactions.rs	259	nonce	session or signed intent
+backend/src/transactions.rs	285	unwrap	fallback behavior
+backend/src/transactions.rs	292	unwrap	fallback behavior
+backend/src/transactions.rs	293	nonce	session or signed intent
+backend/src/transactions.rs	334	unwrap	fallback behavior
+backend/src/transactions.rs	342	nonce	session or signed intent
+backend/src/transactions.rs	348	nonce	session or signed intent
+backend/src/transactions.rs	352	nonce	session or signed intent
+backend/src/transactions.rs	357	nonce	session or signed intent
+backend/src/transactions.rs	385	nonce	session or signed intent
+backend/src/transactions.rs	410	nonce	session or signed intent
+backend/src/transactions.rs	427	nonce	session or signed intent
+backend/src/transactions.rs	480	nonce	session or signed intent
+backend/src/transactions.rs	491	unwrap	fallback behavior
+backend/src/transactions.rs	495	expect	validation, diagnostics and explanatory text
+backend/src/transactions.rs	497	signature	session or signed intent
+backend/src/transactions.rs	506	nonce	session or signed intent
+backend/src/transactions.rs	514	nonce	session or signed intent
+backend/src/transactions.rs	531	expect	validation, diagnostics and explanatory text
 backend/src/transactions.rs	59	nonce	session or signed intent
 backend/src/transactions.rs	60	nonce	session or signed intent
-backend/src/transactions.rs	617	unwrap	fallback behavior
-backend/src/transactions.rs	659	unwrap	fallback behavior
+backend/src/transactions.rs	619	unwrap	fallback behavior
+backend/src/transactions.rs	674	unwrap	fallback behavior
 backend/src/tx_integrity.rs	106	nonce	session or signed intent
 backend/src/tx_integrity.rs	107	nonce	session or signed intent
 backend/src/tx_integrity.rs	109	nonce	session or signed intent
@@ -508,6 +523,10 @@ backend/tests/integration.rs	63	unwrap	test assertions and disposable signers
 backend/tests/integration.rs	641	unwrap	test assertions and disposable signers
 backend/tests/integration.rs	64	signature	test assertions and disposable signers
 backend/tests/integration.rs	656	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	665	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	667	token	test assertions and disposable signers
+backend/tests/integration.rs	668	unwrap	test assertions and disposable signers
+backend/tests/integration.rs	678	unwrap	test assertions and disposable signers
 backend/tests/integration.rs	67	nonce	test assertions and disposable signers
 backend/tests/integration.rs	68	nonce,unwrap	test assertions and disposable signers
 backend/tests/integration.rs	69	unwrap	test assertions and disposable signers
@@ -535,16 +554,16 @@ frontend/app/cross-chain/page.tsx	37	token	asset or token handling
 frontend/app/opportunities/page.tsx	139	signature	session or signed intent
 frontend/app/opportunities/page.tsx	66	expect	validation, diagnostics and explanatory text
 frontend/app/page.tsx	36	token	asset or token handling
-frontend/app/portfolio/page.tsx	220	token	asset or token handling
-frontend/app/portfolio/page.tsx	225	token	asset or token handling
-frontend/app/portfolio/page.tsx	227	token	asset or token handling
-frontend/app/portfolio/page.tsx	253	token	asset or token handling
-frontend/app/portfolio/page.tsx	262	token	asset or token handling
+frontend/app/portfolio/page.tsx	219	token	asset or token handling
+frontend/app/portfolio/page.tsx	224	token	asset or token handling
+frontend/app/portfolio/page.tsx	226	token	asset or token handling
+frontend/app/portfolio/page.tsx	252	token	asset or token handling
+frontend/app/portfolio/page.tsx	261	token	asset or token handling
+frontend/app/portfolio/page.tsx	263	token	asset or token handling
 frontend/app/portfolio/page.tsx	264	token	asset or token handling
 frontend/app/portfolio/page.tsx	265	token	asset or token handling
-frontend/app/portfolio/page.tsx	266	token	asset or token handling
-frontend/app/portfolio/page.tsx	270	token	asset or token handling
-frontend/app/portfolio/page.tsx	276	token	asset or token handling
+frontend/app/portfolio/page.tsx	269	token	asset or token handling
+frontend/app/portfolio/page.tsx	275	token	asset or token handling
 frontend/app/portfolio/page.tsx	43	token	asset or token handling
 frontend/app/portfolio/page.tsx	63	token	asset or token handling
 frontend/app/portfolio/page.tsx	65	token	asset or token handling
@@ -559,6 +578,21 @@ frontend/app/positions/page.tsx	33	token	asset or token handling
 frontend/app/positions/page.tsx	34	token	asset or token handling
 frontend/app/positions/page.tsx	94	token	asset or token handling
 frontend/app/positions/page.tsx	95	token	asset or token handling
+frontend/app/safe/page.tsx	104	nonce	session or signed intent
+frontend/app/safe/page.tsx	164	nonce	session or signed intent
+frontend/app/safe/page.tsx	17	nonce	session or signed intent
+frontend/app/safe/page.tsx	187	token	asset or token handling
+frontend/app/safe/page.tsx	203	signature	session or signed intent
+frontend/app/safe/page.tsx	204	signature	session or signed intent
+frontend/app/safe/page.tsx	205	signature	session or signed intent
+frontend/app/safe/page.tsx	213	nonce	session or signed intent
+frontend/app/safe/page.tsx	44	token	asset or token handling
+frontend/app/safe/page.tsx	46	nonce	session or signed intent
+frontend/app/safe/page.tsx	57	token	asset or token handling
+frontend/app/safe/page.tsx	59	nonce	session or signed intent
+frontend/app/safe/page.tsx	77	signature	session or signed intent
+frontend/app/safe/page.tsx	80	signature	session or signed intent
+frontend/app/safe/page.tsx	87	signature	session or signed intent
 frontend/app/security/page.tsx	35	cookie	session or signed intent
 frontend/app/security/page.tsx	42	token	asset or token handling
 frontend/components/providers.tsx	102	signature	session or signed intent
@@ -566,7 +600,7 @@ frontend/components/providers.tsx	85	nonce	session or signed intent
 frontend/components/providers.tsx	86	nonce	session or signed intent
 frontend/components/providers.tsx	97	nonce	session or signed intent
 frontend/components/providers.tsx	99	signature	session or signed intent
-frontend/components/shell.tsx	183	signature	session or signed intent
+frontend/components/shell.tsx	184	signature	session or signed intent
 frontend/components/tx-flow.tsx	182	token	asset or token handling
 frontend/components/tx-flow.tsx	185	token	asset or token handling
 frontend/components/tx-flow.tsx	19	token	asset or token handling
@@ -578,18 +612,39 @@ frontend/e2e/measure.mjs	19	nonce	test assertions and disposable signers
 frontend/e2e/measure.mjs	29	nonce	test assertions and disposable signers
 frontend/e2e/measure.mjs	34	signature	test assertions and disposable signers
 frontend/e2e/measure.mjs	7	cookie	test assertions and disposable signers
+frontend/e2e/metamask.mjs	19	expect	test assertions and disposable signers
+frontend/e2e/metamask.mjs	24	expect	test assertions and disposable signers
+frontend/e2e/metamask.mjs	25	expect	test assertions and disposable signers
+frontend/e2e/metamask.mjs	26	signature	test assertions and disposable signers
+frontend/e2e/metamask.mjs	2	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	101	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	104	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	106	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	109	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	14	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	15	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	1	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	34	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	35	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	38	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	41	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	48	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	57	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	79	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	84	expect	test assertions and disposable signers
+frontend/e2e/safe.spec.ts	90	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	10	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	1	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	33	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	47	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	54	expect	test assertions and disposable signers
 frontend/e2e/wallet.spec.ts	55	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	64	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	66	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	76	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	78	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	80	expect	test assertions and disposable signers
-frontend/e2e/wallet.spec.ts	82	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	56	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	65	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	67	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	77	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	79	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	81	expect	test assertions and disposable signers
+frontend/e2e/wallet.spec.ts	83	expect	test assertions and disposable signers
 frontend/lib/api.ts	8	cookie	session or signed intent
 frontend/lib/types.ts	10	token	asset or token handling
 frontend/lib/types.ts	48	nonce	session or signed intent

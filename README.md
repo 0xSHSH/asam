@@ -36,11 +36,13 @@ Open http://127.0.0.1:3000 using exactly the configured origin. Select the local
 
 ```bash
 export TEST_DATABASE_URL=postgresql://localhost/asam
-cargo fmt --all
+cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+cargo build --workspace
 scripts/safe-anvil.sh
 (cd frontend && npm ci && npm run lint && npm run typecheck && npm test && BACKEND_URL=http://127.0.0.1:9090 npm run build)
+ADMIN_DATABASE_URL=postgresql://localhost/postgres scripts/e2e-smoke.sh  # requires Foundry Cast
 createdb asam_e2e
 E2E_DATABASE_URL=postgresql://localhost/asam_e2e CHROMIUM_BIN=/usr/bin/chromium scripts/e2e.sh
 python3 scripts/bundle.py

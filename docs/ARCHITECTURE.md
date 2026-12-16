@@ -8,7 +8,7 @@ The Next client uses a same-origin /api rewrite. Axum authenticates a session co
 |---|---|
 | GET /portfolio?chain_id=N | Native and tracked token balances, total when fully priced, valuation explanation |
 | GET /portfolio/history?chain_id=N | Most recent 500 wallet snapshots |
-| GET /returns?chain_id=N | 1D, 7D, 30D, 90D and ALL USD price P&L for unchanged observed quantities |
+| GET /returns?chain_id=N | 1D, 7D, 30D, 90D and ALL USD price P&L using interval opening quantities |
 | GET /protocols/aave/position?chain_id=N | Summary, nonzero reserve balances, combined stable and variable debt, raw unclaimed rewards |
 | POST /protocols/aave/plan | Supply, withdraw, repay or variable borrow. Pass chain_id, action, asset and amount as base units. Only withdraw accepts withdraw_all. |
 | GET /positions/uniswap/N | First 50 directly held V3 position NFTs, pools, liquidity and recorded tokens owed |
@@ -23,7 +23,7 @@ The generated OpenAPI document at /api/openapi.json covers a subset. Agents use 
 
 ## History and alerts
 
-A portfolio GET records at most one snapshot per ten minutes, serialized by a per-user/chain transaction lock. A minute worker revisits the oldest due combinations for users with active sessions, up to 100 per tick. Completing a tracked bridge forces a destination snapshot. Returns compare observed wallet valuations for a constant basket. A fixed window requires an observation at or up to 30 minutes before the boundary, and the latest endpoint must be at most 30 minutes old. ALL starts at the first sample. Missing endpoint prices or observed quantity changes suppress the result. This cannot see round trips between samples or provide tax-lot or realized P&L.
+A portfolio GET records at most one snapshot per ten minutes, serialized by a per-user/chain transaction lock. A minute worker revisits the oldest due combinations for users with active sessions, up to 100 per tick. Completing a tracked bridge forces a destination snapshot. Returns sum previous quantity times price change per interval. New principal enters at the closing price. Unchanged quantities use endpoint totals. A fixed window requires an observation at or up to 30 minutes before the boundary, and the latest endpoint must be at most 30 minutes old. ALL starts at the first sample. Asset set or decimals changes and missing prices suppress the result. If balances change, any sampling gap over 30 minutes also suppresses it. This cannot see round trips between samples or provide tax-lot or realized P&L.
 
 Database triggers notify a channel derived from the authenticated user ID. Each message or 12-second heartbeat checks session validity. Events carry no balance or signature data. The UI refetches relevant resources for transaction.updated, portfolio.updated, bridge.updated and risk.alert, using a 30-second fallback on stream errors. LISTEN/NOTIFY has no replay log. The alert feed is durable. The database limits each user and kind to one alert per five minutes and each identical subject to one per day. This can coalesce separate incidents.
 
@@ -35,7 +35,7 @@ The browser reviews the simulation and explicitly checks a confirmation box befo
 
 Aave borrowing rejects eMode, missing prices, excessive debt and projected health below 1.50. The adapter rounds new USD debt upward and divides liquidation-adjusted collateral by post-borrow debt. The plan and prepare paths simulate, and the raw relay rechecks the projection. The minimum is an application gate. Prices, balances and network state may change before mining. Wallet-broadcast transactions have already left the browser when the server checks them. Server-side refusal cannot reverse or prevent an external transfer.
 
-Safe is a separate Rust execution adapter for a CALL with zero refund fields. It reads owners, threshold and nonce, verifies a locally constructed EIP-712 digest against getTransactionHash, recovers and sorts unique EOA signatures, then builds execTransaction calldata. Its monitor requires a matching Safe event as well as a successful outer receipt. Run scripts/safe-anvil.sh for deployment and execution. There is no hosted signing queue, Safe UI or HTTP submission for the Safe envelope.
+Safe is a separate Rust execution adapter for a CALL with zero refund fields. It reads owners, threshold and nonce, verifies a locally constructed EIP-712 digest against getTransactionHash, recovers and sorts unique EOA signatures, then builds execTransaction calldata. Its monitor requires a matching Safe event as well as a successful outer receipt. Run scripts/safe-anvil.sh for deployment and execution. The Safe page uses POST /safe/proposal to retrieve the digest and add owner approvals. At threshold the backend binds the exact calldata to a five-minute plan for the requesting owner. Ordinary transaction simulation and explicit wallet confirmation follow.
 
 ## Explanation schema
 

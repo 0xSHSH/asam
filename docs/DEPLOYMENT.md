@@ -24,4 +24,10 @@ With EXPLANATION_API_KEY set, the backend sends selected portfolio or recommenda
 - Confirm the deployment source, chain, bytecode and proxy implementation. Test one small transaction per supported action with a separate test wallet. Validate oracle units and receipts independently.
 - Configure proxy buffering off and long read timeouts for /api/events. Budget one dedicated PostgreSQL connection per open stream plus the regular pool. Enforce connection limits and rate limiting at the edge. The backend groups traffic by immediate peer, so a shared proxy may share a bucket.
 - Restrict metrics and readiness endpoints. Monitor database growth, stalled receipts and bridge pending times. Set retention for sessions, audit logs and snapshots. The application does not reconcile deep chain reorganizations.
-- Run migrations and rehearse restore in a staging environment. Containers, reverse proxies, wallets, mainnet integrations and deployment pipelines remain unverified.
+- Run migrations and rehearse restore in a staging environment. Full-stack containers, production reverse proxies, live signatures and deployment pipelines require separate verification.
+
+## Safe transfers
+
+Set SAFE_ADDRESS_N to a verified Safe proxy for chain N. Verify the singleton, modules, guards, owners and threshold independently. Only native payments to addresses without code are offered. Each EOA owner signs in and enters the same network, recipient and amount. Compare the hash against the Safe before approving. The last owner can simulate and execute after reaching the threshold.
+
+Treat the service and database as trusted custodians of approvals. Signatures are stored in cleartext and authorize the transfer even without a further UI confirmation once enough are collected. Restrict database, backup and log access. ASAM stops counting approvals after 24 hours. Deleting them cannot revoke copies. To invalidate an outstanding approval, consume the corresponding Safe nonce on chain.

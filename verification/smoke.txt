@@ -1,0 +1,11 @@
+✔ frontend serves the app shell
+✔ SIWE login through the frontend proxy
+✔ cross-origin state change rejected (403)
+✔ portfolio reads 10 ETH from chain
+✔ prepared + simulated, labelled TESTNET
+✔ prepare moved no funds
+✔ submitted (status is 'submitted', not 'confirmed')
+✔ monitor confirmed it from the on-chain receipt
+✔ recipient actually received 0.1 ETH
+✔ unlimited approval blocked (422)
+ALL E2E CHECKS PASSED

@@ -1,18 +1,22 @@
-Fixture logs in /workspace/work/tmp.RpvNDwKTno
-{"chains":{"1":"ok","8453":"ok"},"database":true,"ready":true}
+Fixture logs in /workspace/work/tmp.vxOfxfA7HJ
+{"chains":{"1":"ok","31337":"ok","8453":"ok"},"database":true,"ready":true}
+MetaMask 13.61.0.0 injected into local ASAM
+Connect pending with uninitialized wallet. No account created or signature requested.
+
 > asam-frontend@0.2.0 e2e
 > playwright test
 
 
-Running 1 test using 1 worker
+Running 2 tests using 1 worker
 
-(node:19329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:7183) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/safe.spec.ts:10:1 › two distinct owners approve and execute a native Safe transfer on local Anvil (8.2s)
 401 http://127.0.0.1:3000/api/auth/me
-  ✓  1 e2e/wallet.spec.ts:4:1 › SIWE to explicit confirmation with an injected test wallet (5.7s)
+  ✓  2 e2e/wallet.spec.ts:4:1 › SIWE to explicit confirmation with an injected test wallet (2.2s)
 
-  1 passed (9.1s)
-health [{"ms":6.65,"rpc":0},{"ms":3.77,"rpc":0},{"ms":3.32,"rpc":0},{"ms":4.07,"rpc":0},{"ms":3.46,"rpc":0}]
-portfolio?chain_id=1 [{"ms":26.18,"rpc":1},{"ms":14.74,"rpc":1},{"ms":57.33,"rpc":1},{"ms":305.88,"rpc":1},{"ms":20.8,"rpc":1}]
-defi/analyze [{"ms":60.03,"rpc":4},{"ms":23.44,"rpc":4},{"ms":23.22,"rpc":4},{"ms":27.6,"rpc":4},{"ms":36.07,"rpc":4}]
-transactions/prepare [{"ms":55.84,"rpc":5},{"ms":36.29,"rpc":5},{"ms":482.54,"rpc":5},{"ms":40.93,"rpc":5},{"ms":29.13,"rpc":5}]
+  2 passed (12.0s)
+health [{"ms":2.87,"rpc":0},{"ms":3.87,"rpc":0},{"ms":2.7,"rpc":0},{"ms":54.08,"rpc":0},{"ms":20.62,"rpc":0}]
+portfolio?chain_id=1 [{"ms":45.03,"rpc":1},{"ms":15.86,"rpc":1},{"ms":10.31,"rpc":1},{"ms":13.13,"rpc":1},{"ms":9.34,"rpc":1}]
+defi/analyze [{"ms":17.15,"rpc":4},{"ms":21.75,"rpc":4},{"ms":20.41,"rpc":4},{"ms":15.35,"rpc":4},{"ms":113.43,"rpc":4}]
+transactions/prepare [{"ms":29.35,"rpc":5},{"ms":21.12,"rpc":5},{"ms":21.36,"rpc":5},{"ms":20.11,"rpc":5},{"ms":22.13,"rpc":5}]

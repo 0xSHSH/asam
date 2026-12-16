@@ -22,9 +22,9 @@ cleanup() {
 trap cleanup EXIT
 
 anvil --port 8546 --chain-id 31337 --silent & PIDS+=($!)
-DATABASE_URL="$DATABASE_URL" APP_ENV=development BIND_ADDR=127.0.0.1:8080 PUBLIC_ORIGIN=$ORIGIN \
+DATABASE_URL="$DATABASE_URL" APP_ENV=development BIND_ADDR=127.0.0.1:9090 PUBLIC_ORIGIN=$ORIGIN \
   RPC_URL_31337=http://127.0.0.1:8546 MONITOR_INTERVAL_SECS=1 RUST_LOG=warn ./target/debug/asam & PIDS+=($!)
-(cd frontend && BACKEND_URL=http://127.0.0.1:8080 npx next start -p 3000) >/tmp/next.log 2>&1 & PIDS+=($!)
+node frontend/node_modules/next/dist/bin/next start frontend -p 3000 >"$(mktemp)" 2>&1 & PIDS+=($!)
 
 for i in $(seq 1 60); do curl -fs http://localhost:3000/api/health >/dev/null 2>&1 && break; sleep 1; done
 curl -fs http://localhost:3000/api/health >/dev/null || { echo "stack did not come up"; exit 1; }
