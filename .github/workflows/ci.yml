@@ -1,0 +1,77 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: asam, POSTGRES_PASSWORD: asam, POSTGRES_DB: asam }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U asam" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://asam:asam@localhost:5432/asam
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: "rustfmt, clippy" }
+      - uses: foundry-rs/foundry-toolchain@v1   # provides anvil for chain integration tests
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      - run: cargo build --workspace
+      - run: cargo install cargo-audit --locked && cargo audit
+
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  e2e-smoke:
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: asam, POSTGRES_PASSWORD: asam, POSTGRES_DB: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U asam" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: foundry-rs/foundry-toolchain@v1
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p asam-backend
+      - run: cd frontend && npm ci && BACKEND_URL=http://127.0.0.1:8080 npm run build
+      - run: ./scripts/e2e-smoke.sh
+      - run: ./scripts/safe-anvil.sh
+      - run: cd frontend && npx playwright install --with-deps chromium && BACKEND_URL=http://127.0.0.1:9090 npm run build
+      - run: ./scripts/e2e.sh
+        env:
+          E2E_DATABASE_URL: postgres://asam:asam@localhost:5432/postgres
+
+  containers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose --profile full up --build -d
+      - run: curl --fail --retry 12 --retry-all-errors --retry-delay 3 http://127.0.0.1:3000/api/ready
+      - if: always()
+        run: docker compose --profile full down -v
