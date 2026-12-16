@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Full-stack smoke test: anvil (real local chain) + Rust API + Next.js, driven through the
 # frontend's /api proxy exactly as a browser would, with a scripted wallet (Foundry `cast`).
-# Requires: anvil, cast, cargo, node, a running PostgreSQL (DATABASE_URL), built backend + frontend.
+# Requires Anvil, Cast, Node, Python, curl, psql, PostgreSQL and both builds.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+: "${ASAM_BIN:=./target/debug/asam}"
+[[ -x "$ASAM_BIN" ]] || { echo "Missing API binary at $ASAM_BIN" >&2; exit 1; }
 : "${ADMIN_DATABASE_URL:=postgres://asam:asam@localhost:5432/postgres}"
 # Fresh database per run: tx hashes are unique, and anvil restarts from block 0 every time.
 DB_NAME="asam_e2e_$$_$RANDOM"
@@ -23,7 +25,7 @@ trap cleanup EXIT
 
 anvil --port 8546 --chain-id 31337 --silent & PIDS+=($!)
 DATABASE_URL="$DATABASE_URL" APP_ENV=development BIND_ADDR=127.0.0.1:9090 PUBLIC_ORIGIN=$ORIGIN \
-  RPC_URL_31337=http://127.0.0.1:8546 MONITOR_INTERVAL_SECS=1 RUST_LOG=warn ./target/debug/asam & PIDS+=($!)
+  RPC_URL_31337=http://127.0.0.1:8546 MONITOR_INTERVAL_SECS=1 RUST_LOG=warn "$ASAM_BIN" & PIDS+=($!)
 node frontend/node_modules/next/dist/bin/next start frontend -p 3000 >"$(mktemp)" 2>&1 & PIDS+=($!)
 
 for i in $(seq 1 60); do curl -fs http://localhost:3000/api/health >/dev/null 2>&1 && break; sleep 1; done

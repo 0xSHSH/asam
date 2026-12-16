@@ -713,7 +713,7 @@ frontend/tests/wallet.test.ts	44	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	48	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	53	expect	test assertions and disposable signers
 frontend/tests/wallet.test.ts	54	expect	test assertions and disposable signers
-scripts/e2e-smoke.sh	45	nonce	test assertions and disposable signers
-scripts/e2e-smoke.sh	46	nonce	test assertions and disposable signers
 scripts/e2e-smoke.sh	47	nonce	test assertions and disposable signers
-scripts/e2e-smoke.sh	49	signature	test assertions and disposable signers
+scripts/e2e-smoke.sh	48	nonce	test assertions and disposable signers
+scripts/e2e-smoke.sh	49	nonce	test assertions and disposable signers
+scripts/e2e-smoke.sh	51	signature	test assertions and disposable signers

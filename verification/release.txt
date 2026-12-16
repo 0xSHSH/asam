@@ -1,0 +1,122 @@
+Release verification on Linux x86_64 with Rust 1.93.1, Node 22.24.0, PostgreSQL 16.16 and Anvil 1.7.1.
+Selected command output. The build script waited for the initial Cargo build, then reused its artifacts.
+
+$ cargo build --locked --release --workspace
+   Compiling asam-backend v0.2.0 (/workspace/work/upstream/backend)
+    Finished `release` profile [optimized] target(s) in 10m 27s
+
+$ ./scripts/build.sh
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on artifact directory
+    Finished `release` profile [optimized] target(s) in 7m 23s
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 507 packages in 29s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> asam-frontend@0.2.0 build
+> next build
+
+▲ Next.js 16.3.8 (Turbopack)
+✓ Running next.config.ts took 39ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.6s
+  Running TypeScript ...
+  Finished TypeScript in 6.5s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/13) ...
+  Generating static pages using 2 workers (3/13)
+  Generating static pages using 2 workers (6/13)
+  Generating static pages using 2 workers (9/13)
+✓ Generating static pages using 2 workers (13/13) in 835ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /agents
+├ ○ /cross-chain
+├ ○ /opportunities
+├ ○ /portfolio
+├ ○ /positions
+├ ○ /safe
+├ ○ /security
+├ ○ /settings
+├ ○ /strategy
+└ ○ /transactions
+
+
+○  (Static)  prerendered as static content
+
+Local startup using .env.example with DATABASE_URL set to an empty local database.
+API from ./target/release/asam, UI from npm run start -- --hostname 127.0.0.1.
+HTTP status, /api/ready, _sqlx_migrations (version, description, success) and /api/networks
+GET / HTTP 200
+{"chains":{"31337":"ok"},"database":true,"ready":true}
+1|init|t
+2|tx integrity|t
+3|activity|t
+4|safe|t
+Enabled chains [31337]
+
+Rust checks (selected output)
++ cargo fmt --all --check
++ cargo clippy --locked --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized] target(s) in 1m 20s
++ cargo test --locked --workspace -- --test-threads=2
+    Finished `test` profile [unoptimized] target(s) in 2.75s
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.30s
+
+Frontend checks (selected output)
++ npm run lint
++ npm run typecheck
++ npm test
+ Test Files  4 passed (4)
+      Tests  27 passed (27)
+
+$ ./scripts/safe-anvil.sh
+    Finished `dev` profile [unoptimized] target(s) in 1.72s
+     Running `target/debug/examples/safe_anvil`
+Safe 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512: 2/2 execution confirmed 0xa98636561a363596a8cef0c37faeea99d93d6f394b6a6e2fd300dfd8e2e0bbb0, duplicate and replay rejected
+
+$ ASAM_BIN=./target/release/asam ./scripts/e2e-smoke.sh
+✔ frontend serves the app shell
+✔ SIWE login through the frontend proxy
+✔ cross-origin state change rejected (403)
+✔ portfolio reads 10 ETH from chain
+✔ prepared + simulated, labelled TESTNET
+✔ prepare moved no funds
+✔ submitted (status is 'submitted', not 'confirmed')
+✔ monitor confirmed it from the on-chain receipt
+✔ recipient actually received 0.1 ETH
+✔ unlimited approval blocked (422)
+ALL E2E CHECKS PASSED
+
+$ ASAM_BIN=./target/release/asam ./scripts/e2e.sh
+Fixture logs in /workspace/work/tmp.9PHd0v4fcp
+{"chains":{"1":"ok","31337":"ok","8453":"ok"},"database":true,"ready":true}
+> asam-frontend@0.2.0 e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+(node:17835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/safe.spec.ts:10:1 › two distinct owners approve and execute a native Safe transfer on local Anvil (9.8s)
+401 http://127.0.0.1:3000/api/auth/me
+  ✓  2 e2e/wallet.spec.ts:4:1 › SIWE to explicit confirmation with an injected test wallet (2.9s)
+
+  2 passed (15.5s)
+health [{"ms":2.88,"rpc":0},{"ms":2.55,"rpc":0},{"ms":2.13,"rpc":0},{"ms":2.49,"rpc":0},{"ms":1.81,"rpc":0}]
+portfolio?chain_id=1 [{"ms":217.61,"rpc":1},{"ms":24.87,"rpc":1},{"ms":9.71,"rpc":1},{"ms":6.79,"rpc":1},{"ms":7.07,"rpc":1}]
+defi/analyze [{"ms":21.78,"rpc":4},{"ms":11.22,"rpc":4},{"ms":14.6,"rpc":4},{"ms":13.92,"rpc":4},{"ms":15.35,"rpc":4}]
+transactions/prepare [{"ms":218.18,"rpc":5},{"ms":87,"rpc":5},{"ms":30.68,"rpc":5},{"ms":39.15,"rpc":5},{"ms":32.55,"rpc":5}]
+
+$ python3 scripts/bundle.py
+22 JS files, 1083973 bytes, 330094 gzip bytes

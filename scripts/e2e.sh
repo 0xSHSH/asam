@@ -2,6 +2,8 @@
 # Build the frontend with BACKEND_URL=http://127.0.0.1:9090 first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+: "${ASAM_BIN:=./target/debug/asam}"
+[[ -x "$ASAM_BIN" ]] || { echo "Missing API binary at $ASAM_BIN" >&2; exit 1; }
 : "${E2E_DATABASE_URL:?Set a fresh, disposable local Postgres URL}"
 export DATABASE_URL="$E2E_DATABASE_URL" APP_ENV=test ENABLE_MAINNET=true
 export PUBLIC_ORIGIN=http://127.0.0.1:3000 BIND_ADDR=127.0.0.1:9090
@@ -29,7 +31,7 @@ SAFE_ADDRESS_31337=$(node frontend/e2e/deploy-safe.mjs)
 export SAFE_ADDRESS_31337
 node frontend/e2e/feeds.mjs >"$logs/rpc" & pids+=($!)
 sleep 1
-target/debug/asam >"$logs/api" 2>&1 & pids+=($!)
+"$ASAM_BIN" >"$logs/api" 2>&1 & pids+=($!)
 cd frontend
 node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000 >"$logs/web" 2>&1 & pids+=($!)
 for i in {1..60}; do

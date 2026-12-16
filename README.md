@@ -1,59 +1,126 @@
 # ASAM
 
-ASAM is a non-custodial Ethereum portfolio and transaction review app. Connect an injected wallet, sign a SIWE message, choose a network, set limits and review a simulation. Only a successful mined receipt with sufficient confirmations can move an ordinary transaction into the confirmed state.
+ASAM is a non-custodial Ethereum portfolio and transaction review app. Sign in with an injected wallet, check balances and protocol positions, compare opportunities against your limits, then review a transaction simulation before signing.
 
-**Use disposable accounts and local chains for evaluation.** Live checks were limited to read-only Ethereum queries and a LI.FI quote. All executions used local chains. Review [coverage and limitations](docs/CAPABILITIES.md), [security and performance](docs/HARDENING.md) and the raw logs under `verification/` before considering deployment.
+**Start on a local chain with a disposable wallet.** A successful simulation does not move funds. ASAM marks a transaction confirmed only after a successful receipt and the network's confirmation threshold. Safe execution also requires a matching success event.
 
-## Run against a local chain
+[Build](#build) · [Run locally](#run-locally) · [Run the tests](#run-the-tests) · [Capability matrix](docs/CAPABILITIES.md) · [Release build and test output](verification/release.txt)
 
-Use Rust 1.91+ as required by Cargo.toml, Node 22, PostgreSQL 16 and Foundry Anvil. Install rustfmt and Clippy. Start PostgreSQL and create a local database owned by your development account. The examples assume local PostgreSQL authentication is already configured. The integration suite needs a disposable PostgreSQL role with CREATEDB.
+## Build
+
+Use Bash, Rust 1.91 or later with Cargo, and Node.js 22 with npm. The build needs access to the dependency registries on a fresh machine. You can build before setting up the database or wallet.
+
+```bash
+git clone --branch asam/verified-hardening https://github.com/0xSHSH/asam.git
+cd asam
+./scripts/build.sh
+```
+
+On an existing checkout of this branch, run `./scripts/build.sh` at the repository root. The script runs `cargo build --locked --release --workspace`, followed by `npm ci` and `npm run build` in `frontend/`.
+
+| Output | How to use it |
+| --- | --- |
+| `target/release/asam` | Optimized Rust API with embedded PostgreSQL migrations |
+| `frontend/.next/` | Next.js production build. Keep the installed dependencies and run it from `frontend/` with Node.js. |
+
+The browser calls `/api` on its own origin. The build script points that proxy at `http://127.0.0.1:9090`. To change the API address, set `BACKEND_URL` when running the build script. Changing it only at startup leaves the old proxy destination in the build.
+
+## Run locally
+
+Run these commands from the repository root in separate terminals. The example uses ports 5432 for PostgreSQL, 8545 for Anvil, 9090 for the API and 3000 for the UI.
+
+### 1. Start PostgreSQL 16 and Anvil
+
+With Docker Compose, start only the two dependencies. The example environment uses their local credentials.
+
+```bash
+docker compose up -d --wait postgres anvil
+```
+
+Alternatively, start your own PostgreSQL 16 server and use Foundry's Anvil. Create an empty database once using your local development role. Set `DATABASE_URL` in the next step to match this database and role.
 
 ```bash
 createdb asam
-anvil --host 127.0.0.1 --chain-id 31337
+anvil --host 127.0.0.1 --port 8545 --chain-id 31337
 ```
 
-In a second terminal at the repository root, adjust the database URL for your local role.
+### 2. Start the API
 
 ```bash
-export DATABASE_URL=postgresql://localhost/asam
-export PUBLIC_ORIGIN=http://127.0.0.1:3000 BIND_ADDR=127.0.0.1:9090
-export RPC_URL_31337=http://127.0.0.1:8545
-cargo run --bin asam
+cp -n .env.example .env
+# Check DATABASE_URL and remove any unrelated RPC settings before starting.
+./target/release/asam
 ```
 
-Start the UI from a third terminal.
+The API applies migrations on startup. Use an empty development database or back up any existing data first. Keep `.env` private. The local example enables chain 31337 only and does not need any hosted API keys.
+
+### 3. Start the UI and check readiness
 
 ```bash
 cd frontend
-npm ci
-BACKEND_URL=http://127.0.0.1:9090 npm run dev
+npm run start -- --hostname 127.0.0.1
 ```
 
-Open http://127.0.0.1:3000 using exactly the configured origin. Select the local network in a test wallet. A fresh Anvil instance has no yield feed, priced portfolio history or deployed lending protocols. The browser fixture below supplies deterministic market data. Never use public Anvil accounts on a real network.
-
-## Reproduce the checks
+In another terminal, check the entire path through the frontend proxy.
 
 ```bash
-export TEST_DATABASE_URL=postgresql://localhost/asam
+curl -fsS http://127.0.0.1:3000/api/ready
+```
+
+A healthy local instance reports `"database":true`, `"31337":"ok"` and `"ready":true`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) using the exact host in `PUBLIC_ORIGIN`. Sign-In with Ethereum checks the origin, so substituting `localhost` can prevent sign-in.
+
+Choose chain **31337** in a test wallet using RPC `http://127.0.0.1:8545`. Click **Connect wallet**, sign the login message and open **Portfolio**. A fresh chain has no live USD prices, yield history or protocol deployments. Use the browser tests below to exercise priced portfolios, opportunities and a deployed Safe without real funds.
+
+For development, replace the server commands in steps 2 and 3 with the following. The frontend reloads edits automatically. Restart Cargo after Rust changes.
+
+```bash
+# API terminal, from the repository root
+cargo run --locked --bin asam
+
+# UI terminal, from the repository root
+cd frontend
+BACKEND_URL=http://127.0.0.1:9090 npm run dev -- --hostname 127.0.0.1
+```
+
+## Run the tests
+
+Keep PostgreSQL running and stop the API and UI first. Check that your shell and any project `.env` contain only local settings. Use a disposable database role with `CREATEDB`. The commands assume the local Compose credentials. Substitute your own URLs for a native setup.
+
+Install rustfmt, Clippy, Foundry **Anvil** and **Cast**, PostgreSQL client tools, Python 3, curl and a Playwright-compatible Chromium. The Safe scripts fetch Safe 1.4.1 artifacts from npm.
+
+```bash
+export ADMIN_DATABASE_URL=postgres://asam:asam@127.0.0.1:5432/postgres
+export TEST_DATABASE_URL="$ADMIN_DATABASE_URL"
 cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build --workspace
-scripts/safe-anvil.sh
-(cd frontend && npm ci && npm run lint && npm run typecheck && npm test && BACKEND_URL=http://127.0.0.1:9090 npm run build)
-ADMIN_DATABASE_URL=postgresql://localhost/postgres scripts/e2e-smoke.sh  # requires Foundry Cast
-createdb asam_e2e
-E2E_DATABASE_URL=postgresql://localhost/asam_e2e CHROMIUM_BIN=/usr/bin/chromium scripts/e2e.sh
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace
+(cd frontend && npm run lint && npm run typecheck && npm test)
+./scripts/safe-anvil.sh
+```
+
+To exercise the release build, run the following after `./scripts/build.sh`. If Chromium is already installed, set `CHROMIUM_BIN` to its executable path and skip the browser download.
+
+```bash
+(cd frontend && npx playwright install chromium)
+export ASAM_BIN=./target/release/asam
+./scripts/e2e-smoke.sh
+db="asam_e2e_$$_$RANDOM"
+createdb --maintenance-db="$ADMIN_DATABASE_URL" "$db"
+E2E_DATABASE_URL="${ADMIN_DATABASE_URL%/*}/$db" ./scripts/e2e.sh
 python3 scripts/bundle.py
 ```
 
-Use a fresh E2E database each run. Use a clean shell without extra RPC settings or a project .env. Stop local servers occupying the test ports first. If Chromium isn't installed at that path, install Playwright Chromium from frontend with `npx playwright install chromium` and omit CHROMIUM_BIN. Integration tests retain their temporary databases for inspection.
+- **Cast smoke test** signs in, checks cross-origin rejection, submits a local transfer and verifies the receipt and recipient balance. It also checks that unlimited approval is refused.
+- **Playwright** uses injected test wallets and three local Anvil instances. One flow reviews a transfer and cancels before broadcast. The other collects two Safe approvals, executes the transfer and checks the recipient's balance. IDs 1 and 8453 exercise mainnet rules against local fixtures.
+- **Optional MetaMask check** uses a fresh profile. Set `METAMASK_DIR` to a verified unpacked extension with Playwright Chromium installed. It checks injection and pending connection only. Real-extension signing remains untested.
 
-The browser test starts three local chains reporting IDs 1, 8453 and 31337 and mock price and yield feeds. This intentionally exercises the mainnet rules, including the mainnet banner, without live funds. The test signs SIWE using an isolated test key, visits the dashboard, portfolio, opportunity detail and strategy, then prepares a separate native transfer and checks the confirmation control. It cancels before broadcast. A second test deploys Safe 1.4.1 on port 18550 and checks two signatures, execution and the recipient balance. Both use injected test providers. The Rust tests separately exercise broadcast and receipt monitoring.
+The end-to-end scripts default to `target/debug/asam` when `ASAM_BIN` is unset. Rust integration tests and the Playwright fixture leave their databases available for inspection. Use a fresh database for each browser run.
 
-See [architecture](docs/ARCHITECTURE.md) and [configuration](docs/DEPLOYMENT.md). Compose dependencies were tested individually. The full container stack remains unverified.
+## What to review before live use
 
-For an optional MetaMask smoke test, install Playwright Chromium and set METAMASK_DIR to a verified unpacked extension before running scripts/e2e.sh. A temporary Chromium profile checks injection and pending connection without creating a wallet. A real extension has not signed a message or transaction in these tests.
+- [Configuration and deployment](docs/DEPLOYMENT.md) covers verified contract addresses, mainnet opt-in and Safe approvals. Safe signatures are usable authorizations. Expiry in the local database cannot revoke a copied signature.
+- [Architecture and API](docs/ARCHITECTURE.md) explains transaction binding, alert delivery and estimated price P&L. The portfolio covers tracked assets and estimates price changes. It omits realized gains and some protocol balances.
+- [Security and performance](docs/HARDENING.md) documents the database review, remaining risks and local measurements.
+- [Capability matrix](docs/CAPABILITIES.md) distinguishes local checks from live coverage. Live checks were limited to empty-account Ethereum reads and a LI.FI quote and router check. Full-stack Docker, hosted explanations and live execution remain unverified.
 
-The original repository sources are archived in legacy/ and excluded from the active Cargo workspace. Verification covers only the active application.
+The Rust workspace builds `backend/` and the Next.js app lives in `frontend/`. The original code in `legacy/` is excluded from the workspace and the test results above.
