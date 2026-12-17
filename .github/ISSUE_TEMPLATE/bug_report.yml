@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible monitoring or routing problem.
+body:
+  - type: markdown
+    attributes:
+      value: "Never share private keys, seed phrases, RPC URLs, API tokens or .env files."
+  - type: textarea
+    id: environment
+    attributes:
+      label: ASAM version, Rust version and network
+      description: Use a test network or mock when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the operation and relevant thresholds using dummy values. Do not send real funds to reproduce a bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Which balance check or route should have been selected?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include only redacted errors.
+    validations:
+      required: true
